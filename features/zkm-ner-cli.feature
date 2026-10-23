@@ -60,3 +60,19 @@ Feature: Retroactive cleanup via zkm scrub
     When I run "zkm scrub ner --with-verifier --dry-run"
     Then suspicious entities get LLM verdicts cached under ner_verifier
     And any network error preserves the entity (verdict "unclear" = keep)
+
+  @manual
+  Scenario: A scrubbed entity stays gone across a later full-store sweep
+    # The id:7b4e D1 journey. The extraction cache is immutable by decision, so
+    # the no-resurrection guarantee comes from the tombstone store, NOT from
+    # scrub rewriting the cache. This scenario is the one a store owner would
+    # notice breaking, and it is the regression a future "let scrub fix the
+    # cache" change would reintroduce.
+    Given "zkm convert ner" has cached extractions for a document
+    And I removed a false-positive entity with "zkm scrub ner" in apply mode
+    When I run "zkm convert ner" again over the whole store
+    Then the removed entity does NOT come back in that document's frontmatter
+    And "<store>/.zkm-state/" holds a tombstone for its (scope, type, value)
+    And the extraction cache entry for that document is byte-identical to before
+    # Hermetic coverage of the same logic: tests/test_tombstone_store.py and
+    # tests/test_convert_tombstone_filter.py
