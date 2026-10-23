@@ -64,7 +64,7 @@ their roadmap items (a1c2, 2b76, 2512, df05) are closed and verified green.
   were daemon-run, and it can be re-laned with an A2 recipe.
   (Handoff C4, 2026-10-23.)
 
-- [ ] **84 persisting relay-doctor findings present (not re-boxed); revisit when convenient** -- updated 2026-10-23; ids: id:ddb9, id:b99e, id:a4bd, id:2d17, id:95b7, id:0d9d, id:2b4b, id:ba95, id:8a76, id:4431, id:05eb, id:7210, id:6699, id:46f6, id:3a41, id:8711, id:1b1a, id:6603, id:6d7e, id:34b7, id:e7c1, id:20f3, id:5a0f, id:678e; 64 without an id; see them in full: `~/.claude/skills/relay/scripts/relay-doctor.sh "$(pwd)"` (review.md 4b, owner-ratified 2026-10-08, decision 33) <!-- relay-doctor-persisting -->
+- [ ] **88 persisting relay-doctor findings present (not re-boxed); revisit when convenient** -- updated 2026-10-23; ids: id:ddb9, id:b99e, id:a4bd, id:2d17, id:95b7, id:0eb9, id:0d9d, id:2b4b, id:ba95, id:8a76, id:4431, id:05eb, id:7210, id:6699, id:46f6, id:3a41, id:8711, id:1b1a, id:6603, id:6d7e, id:34b7, id:e7c1, id:20f3, id:5a0f, id:678e; 67 without an id; see them in full: `~/.claude/skills/relay/scripts/relay-doctor.sh "$(pwd)"` (review.md 4b, owner-ratified 2026-10-08, decision 33) <!-- relay-doctor-persisting -->
 
 - [ ] **All 14 NEW relay-doctor findings this review are one class: the `TODO.md` lines
   the 2026-10-23 handoff lengthened, four of them now far over the 500-char grammar
@@ -73,7 +73,9 @@ their roadmap items (a1c2, 2b76, 2512, df05) are closed and verified green.
   and contributes only the shape-new / title-long pair; id:a4bd at 893 is a PERSISTING
   finding, not new). The handoff appended its park/lane reasoning inline, which is why
   they grew; the reasoning itself is
-  correct and I verified each claim (see the review report). Two reasons this is a box and
+  mostly correct, but NOT entirely: relay review 2026-10-23 found one clause FALSE (the
+  N9e park's "a verifier that never shipped") and corrected it inline -- see REVIEW_ME
+  id:0b30. Read the "I verified each claim" assurance in this box as superseded by that. Two reasons this is a box and
   not a fix: (1) the grammar ratchet is INERT here, with no baseline installed
   (dotclaude-skills id:ddb9), so the findings are advisory and nothing regresses today;
   (2) the remedy is the ratified line-shrink format (dotclaude-skills id:0d7c, migration
@@ -86,3 +88,26 @@ their roadmap items (a1c2, 2b76, 2512, df05) are closed and verified green.
   line-shrink format (and install the conformance baseline so the ratchet is live), or
   leave the long lines and accept the standing findings. (Relay review 2026-10-23.)
   <!-- id:0cdc -->
+
+- [ ] **A load-bearing ledger clause was FALSE: "a verifier that never shipped". The
+  verifier shipped on 2026-05-12 and is reachable from the real CLI.** Evidence, all
+  re-derived from the code this review, not from a doc: `src/zkm_ner/verifier.py` is a
+  complete two-tier LLM verifier landed by `811fa00` (feat N9d-1-6) and `d9ad759`
+  (fix N9d-7), both ancestors of HEAD; `scrub()` in `src/zkm_ner/convert.py` takes
+  `with_verifier` / `with_verifier_control_pct` and wires them through; core zkm's
+  `src/zkm/cli.py:907` declares `--with-verifier` and passes it into the plugin, so this
+  is a shipped user-facing path and not a dev harness (review.md 2b.8); `plugin.yaml`
+  declares `verifier_model` / `verifier_endpoint` / `verifier_key`; `README.md:74-78`
+  documents the flag; `tests/test_verifier.py` is in the 321-green suite. **The repo's own
+  `ARCHITECTURE.md` section 7 had it right all along** -- "the verifier shipped as code but
+  is not in any default path" -- so this is derived-ledger-vs-code drift, not a code defect.
+  **What does NOT change:** the id:5a0b park stands. The N9e gate needs >=5
+  verifier-override cases and a DORMANT verifier produces none, so the conclusion was right
+  for the wrong reason. **Why it is worth your minute:** a dated 2026-05-12 status line said
+  the verifier did not ship on the very day two commits shipped it, the error sat
+  unchallenged for five months, and handoff C2 (2026-10-23) restated it in the PRESENT tense
+  as the justification for parking the item `@owner-gated`. Corrected inline in `TODO.md`
+  and `ROADMAP.md` by relay review 2026-10-23, so nothing is pending unless you want to
+  confirm the original 2026-05-12 intent was "dormant" rather than something else -- e.g.
+  that the Gate C closure deliberately left the code in and unwired. (Relay review
+  2026-10-23.) <!-- id:0b30 -->
