@@ -89,8 +89,12 @@ their roadmap items (a1c2, 2b76, 2512, df05) are closed and verified green.
   ignore a lockfile and the bump should not die on it mid-integrate. **Judgment to confirm
   or correct**: I treated "track `uv.lock`" as conformance (bump-includes-lockfile, 17 of 18
   siblings) rather than as a new policy call, so an executor may just do it; say so if you
-  deliberately keep this plugin's lockfile out of git, in which case close id:bc31 and the
-  dotclaude-skills half becomes the only fix. (Relay review 2026-10-23.) <!-- id:458d -->
+  deliberately keep this plugin's lockfile out of git, in which case DELETE
+  `tests/test_lockfile_tracked_bc31.py` (it would otherwise stay red forever), close
+  id:bc31 as wont-fix, and routed:47b1 becomes the only fix. Note the suite is
+  deliberately 2-red until one of those two things happens -- that is the red-spec
+  convention this ROADMAP declares, not a regression. (Relay review 2026-10-23.)
+  <!-- id:458d -->
 
 - [ ] **95 persisting relay-doctor findings present (not re-boxed); revisit when convenient** -- updated 2026-10-23; ids: id:ddb9, id:b99e, id:a4bd, id:2d17, id:95b7, id:0eb9, id:0d9d, id:2b4b, id:ba95, id:8a76, id:4431, id:05eb, id:7210, id:6699, id:46f6, id:3a41, id:8711, id:1b1a, id:6603, id:6d7e, id:34b7, id:e7c1, id:20f3, id:5a0f, id:3628, id:d336, id:f421, id:678e; 72 without an id; see them in full: `~/.claude/skills/relay/scripts/relay-doctor.sh "$(pwd)"` (review.md 4b, owner-ratified 2026-10-08, decision 33) <!-- relay-doctor-persisting -->
 
