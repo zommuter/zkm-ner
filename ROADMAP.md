@@ -20,6 +20,12 @@ test pinning that string) in the same commit.
 
 - [ ] [INPUT - access] [INBOUND routed:eeb3 from dotclaude-skills 2026-10-01] Retire the 17 legacy relay checkpoint TAGS from `refs/tags/` into `refs/relay/ckpt/` (dotclaude-skills id:8206; owner-approved fleet migration 2026-10-01) so `git describe --tags` reports a release and not a checkpoint. **Why the access lane and not the pool lane:** every remaining step PUSHES, and a relay child never pushes. **Acceptance**: `git for-each-ref 'refs/tags/relay-ckpt-*' 'refs/tags/fable-ckpt-*'` is empty locally, and `git ls-remote --tags github | grep -c ckpt` is 0. **Owner run, in order**: (1) `~/.claude/skills/relay/scripts/ckpt-migrate.sh ~/src/zkm/plugins/zkm-ner` -- dry run, expect 0 conflicts, exit 3 means conflicts so STOP and hand back; (2) the same command with `--apply --remote origin` (origin is fievel, private); (3) `git push github --delete $(git for-each-ref --format='%(refname:short)' 'refs/tags/relay-ckpt-*' 'refs/tags/fable-ckpt-*')`, after checking every name matches `^(relay|fable)-ckpt-[0-9]{8}-[0-9]{4}(-[0-9]+)?$`; github is https://github.com/zommuter/zkm-ner.git, the obviously-public case the inbound item pre-approves for deletion. Hygiene only -- relay readers handle both namespaces, so nothing is incorrect until it is done. <!-- id:76fd -->
 
+- [ ] [ROUTINE] **Track `uv.lock` instead of gitignoring it -- every relay integrate for this repo currently hands back AFTER the merge.** Red spec: `tests/test_lockfile_tracked_bc31.py` (2 failing assertions). <!-- id:bc31 -->
+  - **Why**: `relay/scripts/version-bump.sh` stages the lockfile with a plain `git add -- uv.lock`; on an ignored path that exits non-zero, so the bump aborts and `integrate.sh` hands back `version-bump` (code 24) once the `--no-ff` merge has already landed. Consequence measured 2026-10-23 in `~/.claude/logs/relay-integrate.log`: the 15:39 handoff, 16:30 review and 17:15 review integrations ALL ended `HANDBACK[version-bump] code=24 ... The following paths are ignored by one of your .gitignore files: uv.lock`, so no checkpoint was minted, `last_strong_ckpt` stayed at `relay-ckpt-20260712-2123`, no CHANGELOG entry was written, and the pool re-dispatched `review` on the same audited window three times. zkm-ner is the ONLY one of 18 zkm plugins that ignores its lockfile (measured with `git check-ignore`); the line dates from the 2026-05-10 scaffold commit `e633c72` and has never been revisited.
+  - **Acceptance**: `uv.lock` is absent from `.gitignore` and present in the index; the generated lockfile is committed in the same commit as the `.gitignore` edit.
+  - **Done-check**: `PYTHONPATH=src .venv/bin/python -m pytest -q tests/test_lockfile_tracked_bc31.py` passes (2 tests), and the full suite stays green.
+  - **Context**: `.gitignore` line 4, `uv.lock` (run `uv lock` to generate; ~380 kB), `tests/test_lockfile_tracked_bc31.py`. The paired fleet-side hardening (version-bump.sh should skip or force-add an ignored lockfile rather than dying mid-integrate) is routed to dotclaude-skills as routed:47b1 and is NOT part of this item.
+
 ## Gated — do NOT execute (listed for visibility only)
 
 - **Temporal NER L2+L3 design note** (TODO id:6f3a) — PARKED `@owner-gated` on the
@@ -47,13 +53,21 @@ test pinning that string) in the same commit.
   retagged them off the pool lane onto the meeting lane the same day (the triage tag was
   a mis-tag -- un-executable here as written).
 
-## Executable queue state (handoff C2, 2026-10-23)
+## Executable queue state (relay review 2026-10-23, 18:30)
 
-ZERO `[ROUTINE]`/`[HARD]`/`[MECHANICAL]` items. That is a settled queue, not an
-unexamined one: every open item above carries an owner lane (`[INPUT - access]` for
+ONE open `[ROUTINE]` item: id:bc31, filed by this review because the relay's own
+integrate step has been failing on this repo all day (see the item). No `[HARD]`
+and no `[MECHANICAL]` items.
+
+Everything below this line described the queue as handoff C2 left it at 15:39 and
+is still true of the FOUR owner-lane items; only the "ZERO `[ROUTINE]`" count is
+superseded by id:bc31.
+
+Every other open item carries an owner lane (`[INPUT - access]` for
 id:76fd, `[INPUT — meeting]` for id:b99e / id:f40c / id:a4bd) or is parked
 `@owner-gated` (id:6f3a, id:5a0b), so `unpromoted-scan.sh` reports 0 promote and
-0 surface. Nothing for the pool to pick up until an owner lane is discharged, which
+0 surface. Apart from id:bc31 there is nothing for the pool to pick up until an owner
+lane is discharged, which
 is why C3 authored no RED spec this round (there is no `[ROUTINE]` item to spec) and
 C4 is skipped (no user-facing surface beyond the `zkm convert ner` CLI, whose
 journeys the pytest suite already covers end to end).
