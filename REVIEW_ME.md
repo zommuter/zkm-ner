@@ -64,6 +64,34 @@ their roadmap items (a1c2, 2b76, 2512, df05) are closed and verified green.
   were daemon-run, and it can be re-laned with an A2 recipe.
   (Handoff C4, 2026-10-23.)
 
+- [ ] **Every relay integrate for zkm-ner has failed AFTER the merge all day, and that is
+  why this repo keeps getting reviewed: `uv.lock` is gitignored here.** The merges land, the
+  post-merge steps do not. From `~/.claude/logs/relay-integrate.log`, all three of today's
+  integrations -- 15:39 handoff, 16:30 review, 17:15 review, run
+  relay-20261023-150149-13504 -- end with the same four lines:
+  `integrate.sh HANDBACK[version-bump] code=24`, `Resolved 103 packages`,
+  `The following paths are ignored by one of your .gitignore files: uv.lock`,
+  `version-bump.sh: bump to v0.19.1 ABORTED; restored pyproject.toml and uv.lock`. So no
+  `relay-ckpt-*` ref was minted (`git for-each-ref refs/relay/ckpt/` is EMPTY; the newest
+  checkpoint of any kind is still the 2026-07-12 one), `relay.toml`'s
+  `last_strong_ckpt` is still `relay-ckpt-20260712-2123`, `CHANGELOG.md` still has only its
+  header, and `review-window.sh` keeps resolving the audit window to
+  `c503b44..` -- so the pool dispatched `review` on the SAME already-audited window three
+  times today and this is the fourth unit on it. Nothing is corrupt and nothing was lost;
+  the cost is the loop. **Mechanism**: `version-bump.sh` step 3 stages the lockfile with a
+  plain `git add -- uv.lock`, guarded only by the file existing, and an ignored path makes
+  `git add` exit non-zero. zkm-ner is the only one of 18 zkm plugins that ignores its
+  lockfile -- the line comes from the 2026-05-10 scaffold `e633c72` and has never been
+  revisited, so it reads as scaffold residue rather than a decision. **Two remedies, both
+  filed, neither taken by this review**: the repo half is ROADMAP id:bc31 `[ROUTINE]` with a
+  red spec (`tests/test_lockfile_tracked_bc31.py`) -- track the lockfile like the siblings;
+  the fleet half is routed to dotclaude-skills as routed:47b1 -- a repo may legitimately
+  ignore a lockfile and the bump should not die on it mid-integrate. **Judgment to confirm
+  or correct**: I treated "track `uv.lock`" as conformance (bump-includes-lockfile, 17 of 18
+  siblings) rather than as a new policy call, so an executor may just do it; say so if you
+  deliberately keep this plugin's lockfile out of git, in which case close id:bc31 and the
+  dotclaude-skills half becomes the only fix. (Relay review 2026-10-23.) <!-- id:458d -->
+
 - [ ] **95 persisting relay-doctor findings present (not re-boxed); revisit when convenient** -- updated 2026-10-23; ids: id:ddb9, id:b99e, id:a4bd, id:2d17, id:95b7, id:0eb9, id:0d9d, id:2b4b, id:ba95, id:8a76, id:4431, id:05eb, id:7210, id:6699, id:46f6, id:3a41, id:8711, id:1b1a, id:6603, id:6d7e, id:34b7, id:e7c1, id:20f3, id:5a0f, id:3628, id:d336, id:f421, id:678e; 72 without an id; see them in full: `~/.claude/skills/relay/scripts/relay-doctor.sh "$(pwd)"` (review.md 4b, owner-ratified 2026-10-08, decision 33) <!-- relay-doctor-persisting -->
 
 - [ ] **All 14 NEW relay-doctor findings this review are one class: the `TODO.md` lines

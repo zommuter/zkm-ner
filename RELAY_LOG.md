@@ -191,3 +191,50 @@ box. REVIEW_ME archive pass: nothing to archive. No close, no re-scope, no promo
 context-budget.sh --self could not resolve (5 sibling transcripts share the worktree marker,
 the known id:6d7e multi-match refusal; fail-open verdict unknown)
 [id:5a0b,0b30,0cdc,b99e,f40c,6f3a,76fd]
+
+## 2026-10-23 18:30 - reviewer (claude-opus-5, relay-loop)
+
+Fourth relay unit on the SAME audit window (c503b44..), and this review found out why:
+every integrate for this repo today failed AFTER its merge landed.
+`~/.claude/logs/relay-integrate.log` shows the 15:39 handoff, the 16:30 review and the
+17:15 review all ending `HANDBACK[version-bump] code=24` with `The following paths are
+ignored by one of your .gitignore files: uv.lock` and `version-bump.sh: bump to v0.19.1
+ABORTED`. `version-bump.sh` step 3 stages the lockfile with a plain `git add -- uv.lock`
+guarded only by `[[ -f ]]`, and an ignored path makes `git add` exit non-zero, so no
+checkpoint ref was minted (`refs/relay/ckpt/` is empty here; newest checkpoint of any kind
+is still 2026-07-12), `last_strong_ckpt` is still `relay-ckpt-20260712-2123`, `CHANGELOG.md`
+still holds only its header, and `review-window.sh` keeps returning the same window.
+zkm-ner is the ONLY one of 18 zkm plugins that gitignores its lockfile (measured with `git
+check-ignore` across `~/src/zkm/plugins/*`); the line dates from the 2026-05-10 scaffold
+`e633c72`. Filed both halves: ROADMAP id:bc31 `[ROUTINE]` (track the lockfile) with a RED
+spec `tests/test_lockfile_tracked_bc31.py` whose two assertions fail for the stated reason,
+and the fleet-side hardening routed to dotclaude-skills as routed:47b1. Boxed as REVIEW_ME
+id:458d. Trust-but-verify on the window itself: ZERO `src/` and `tests/` change
+(`git diff --name-status c503b44..HEAD` is 7 markdown files plus
+`features/zkm-ner-cli.feature`, which only GAINS a 16-line `@manual` scenario), so no close
+could be gamed; gaming-scan, provenance-marker and friction sections of the digest are all
+clean; the raw ledger diff carries no tick and no reopen, so there was nothing to verify
+green and nothing to reopen -- 2b resurrection / fixture-special-casing / faked-clean-tree
+and the 2d over-reach check are all vacuous for a window with no close, and 2c has no
+`[host:]` tag anywhere in the four ledgers. TIERS: pytest 321/321 green in the worktree via
+`PYTHONPATH=src ~/src/zkm/plugins/zkm-ner/.venv/bin/python -m pytest -q` (5.29 s),
+independently reproducing the 17:20 figure; SKIPPED-TIER: BDD `features/` -- re-verified
+there is no runner (no `behave`/`pytest_bdd` in `pyproject.toml`, no `steps/`, no
+`environment.py`), so its 10 `@manual` scenarios are documentation and go to the human, not
+into any green claim. The new bc31 spec makes the suite deliberately 2 RED until id:bc31
+closes. 4b: the digest's 14 NEW relay-doctor findings are the identical TODO-grammar class
+box id:0cdc already carries and are "new" only because the window ref never advanced, so
+they are reported and not re-boxed; the one environment line (verdict-invariant replay)
+reads OK with `actionable_routine_open=0`, which my id:bc31 filing now makes 1. orphan-scan's
+two UNMARKED-GATE hits (id:5a0b, id:b99e) get the "confirm the gate" branch rather than a
+typed `gated-on:` edge, because neither gate has an item to point at: 5a0b waits on >=5
+verifier-override cases from a verifier that is dormant by design, b99e waits on the
+`docs/ner.md` placement decision that lives in a REVIEW_ME box; both were re-verified from
+the filesystem by the 17:20 review and nothing since could have changed them. 4c archive
+pass: nothing to archive. 5b: no unqualified ledger additions -- every NEW-OPEN line in the
+window already carries an owner lane from handoff C2. `context-budget.sh --self` again hit
+the id:6d7e multi-match refusal (5 sibling transcripts share the worktree marker; fail-open
+verdict unknown). bump_level `patch`: the window closes nothing and changes no `src/`, so
+nothing in it is user-observable, and `patch` is returned deliberately rather than `""` to
+keep the no-`bump_policy` fleet default from minting an undeserved minor.
+[id:bc31,458d,47b1,0cdc,5a0b,b99e]
