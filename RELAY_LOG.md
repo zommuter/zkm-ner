@@ -141,3 +141,53 @@ review zkm-ner: inbox-ingest-only window, all scans clean, suite stays 321/321; 
 ## 2026-10-23 16:30 — reviewer (claude-opus-5, relay-loop)
 
 review zkm-ner: window c503b44..98243f8 = 7 commits, ZERO src/ or tests/ change (CHANGELOG bootstrap, CLAUDE.md contract pointer v6->v26 + two gotcha corrections, inbox ingest of routed:eeb3, handoff C1/C2/C4). The test-integrity audit therefore has no close to audit: gaming-scan clean, provenance-marker greps clean, no friction:/refactor: lines, and no item was ticked, reopened or rewritten-on-close anywhere in the window. TIERS: pytest 321/321 green, run in the MAIN checkout at the identical commit 98243f8 with a clean tree verified before and after, because `uv sync` cannot work in a relay worktree (`[tool.uv.sources] zkm = { path = "../.." }` resolves to ~/.cache/relay/worktrees, which is not a Python project) -- the same artifact earlier reviews recorded as SKIPPED-TIER, discharged rather than skipped this time. ruff: 62 pre-existing errors repo-wide, none attributable to this window (no .py file changed); the repo's convention is per-file lint on files you touch, so this is reported, not red. BDD tier features/zkm-ner-cli.feature: no step-definition runner exists here, so every scenario is documentation; the new id:7b4e no-resurrection scenario is @manual and goes to the human checklist. VERIFIED the handoff's two CLAUDE.md gotcha corrections against the code rather than its commit message: PLUGIN_VERSION is `importlib.metadata.version("zkm-ner")` with a packaged-plugin.yaml fallback (convert.py:22-27), and the scrub/cache resurrection gap is closed by tombstones, not cache rewriting (tombstone.py; convert.py:157-171 filters the cached set, convert.py:540-550 records on scrub apply). Also verified id:76fd's premises: 17 local relay-ckpt refs under refs/tags/, `github` is https://github.com/zommuter/zkm-ner.git, `unpromoted-scan.sh` silent (0 promote / 0 surface), so the ROADMAP "settled queue" claim holds. SPEC-DRIFT fixed inline: ARCHITECTURE.md section 5 still listed the resurrection gap as a "Known coherence gap" (stale since id:7b4e closed), and CLAUDE.md Versioning still told a bumper to edit PLUGIN_VERSION by hand, contradicting the Gotchas entry the same handoff had just corrected. 4b: 14 new relay-doctor findings, all TODO-grammar length/shape on the lines the handoff lengthened, boxed as ONE box id:0cdc with per-line measurements and the measured shrink cost; the ratchet is INERT here (no baseline, dotclaude-skills id:ddb9) so nothing regresses today, and onboarding this repo to the id:0d7c line-shrink format is a fleet call left to the owner. orphan-scan's two UNMARKED-GATE hits (id:b99e, id:5a0b) are CONFIRMED gates, not stale ones: neither waits on an item that exists, so a typed `gated-on:` edge would have to name an invented id (id:d6b1), and both lines already state their gate. REVIEW_ME archive pass: nothing to archive. ROADMAP re-derived with no close and no re-scope; 0 open [ROUTINE]/[HARD]/[MECHANICAL], 4 open owner-lane items plus 2 @owner-gated parks [id:b99e,f40c,a4bd,76fd,6f3a,5a0b,0cdc]
+
+## 2026-10-23 17:20 — reviewer (claude-opus-5, relay-loop)
+
+review zkm-ner: the watermark did not advance (`review-window.sh` still resolves
+relay-ckpt-20260712-2123 = c503b44), so this window is c503b44..HEAD = 10 commits, i.e. the
+same docs/ledger window as the 16:30 review PLUS that review's own three commits. Re-verified
+the invariant that makes the test-integrity audit vacuous rather than assuming it:
+`git diff c503b44..HEAD -- src tests scripts convert.py pyproject.toml plugin.yaml` is EMPTY,
+so no test could be deleted, skipped or weakened, and no item was ticked, reopened or
+rewritten-on-close anywhere in the raw ledger diff. TIERS, run in THIS worktree rather than
+the main checkout: pytest 321/321 green via
+`PYTHONPATH=src ~/src/zkm/plugins/zkm-ner/.venv/bin/python -m pytest -q` (5.28s), which
+sidesteps the `[tool.uv.sources] zkm = { path = "../.." }` artifact that earlier reviews
+recorded as SKIPPED-TIER without needing the main checkout at all -- the venv supplies the
+deps, PYTHONPATH supplies the worktree's own `src/`. ruff: 81 errors from system ruff
+(/usr/bin/ruff 0.14.x), not the pinned project ruff, which is absent from that venv; zero .py
+files changed in the window so none is attributable to it, and the repo's convention is
+per-file lint on files you touch. SKIPPED-TIER: BDD features/zkm-ner-cli.feature -- verified
+there is no runner (no `behave`, no `pytest_bdd`, no steps/ or environment.py anywhere in the
+tree), so every scenario is documentation and the new id:7b4e one is correctly @manual and
+names its hermetic twins. FINDING, and the substance of this unit: the ledger's load-bearing
+clause "a verifier that never shipped" is FALSE. `src/zkm_ner/verifier.py` is a complete
+two-tier LLM verifier landed 2026-05-12 by 811fa00 + d9ad759 (both ancestors of HEAD),
+`scrub()` takes `with_verifier`, core zkm's `src/zkm/cli.py:907` declares `--with-verifier`
+and threads it into the plugin (so this is the real entrypoint, review.md 2b.8, not a dev
+harness), plugin.yaml declares the three verifier_* config keys, README.md:74-78 documents the
+flag and tests/test_verifier.py is inside the 321 green. The repo's own ARCHITECTURE.md
+section 7 states it correctly -- "shipped as code but is not in any default path" -- so this
+is derived-ledger-vs-code drift, not a code defect. The id:5a0b @owner-gated park STANDS
+(a dormant verifier produces no override cases, so the gate still cannot fire), which makes
+this a right-conclusion-wrong-reason case, not a reopen. A dated 2026-05-12 status line
+asserted the verifier did not ship on the very day two commits shipped it; the error sat five
+months and handoff C2 restated it in the present tense as the park's justification. Corrected
+inline in TODO.md id:5a0b and the ROADMAP gated section, boxed as id:0b30, and the 16:30
+review's "I verified each claim" assurance inside box id:0cdc amended to say which claim it
+missed. Also re-verified the three placement gates from the filesystem rather than the prose:
+`~/src/zkm/docs/ner.md` and `~/src/zkm/docs/entity-model.md` exist in core zkm and this repo
+has no `docs/` directory at all, so id:b99e / id:f40c / id:6f3a are genuinely un-executable
+here; and id:76fd's premises still hold (17 local refs/tags ckpt refs, `github` is
+https://github.com/zommuter/zkm-ner.git, `origin` is fievel). Dropped the retired
+`[HARD - meeting]` spelling from that section's history prose while rewriting it. 4b: the
+digest's 15th new relay-doctor finding is the relay-core shadow live-path line (648057 rounds,
+155484 mismatches) -- a fleet-level condition already owned by dotclaude-skills id:82c4 and
+its open id:2c88 "PAUSE the relay-core shadow", so it is reported here and not boxed or
+routed again; the other 14 stay in box id:0cdc. 88 persisting findings named in the mechanical
+box. REVIEW_ME archive pass: nothing to archive. No close, no re-scope, no promotion: 0 open
+[ROUTINE]/[HARD]/[MECHANICAL], 4 open owner-lane ROADMAP items, 2 @owner-gated parks.
+context-budget.sh --self could not resolve (5 sibling transcripts share the worktree marker,
+the known id:6d7e multi-match refusal; fail-open verdict unknown)
+[id:5a0b,0b30,0cdc,b99e,f40c,6f3a,76fd]

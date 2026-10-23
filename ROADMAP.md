@@ -27,17 +27,25 @@ test pinning that string) in the same commit.
   empirical (L1 must ship AND its open-set noise level must be measured), and the
   deliverable is a design note in core zkm's `docs/entity-model.md`, which a zkm-ner
   worktree cannot edit. Un-park by deleting the marker once L1 noise is measured.
+  Both blocks re-verified by relay review 2026-10-23: `~/src/zkm/docs/entity-model.md`
+  exists in core zkm and this repo has no `docs/` directory at all.
 - **N9e closed-loop learned denylist** (TODO id:5a0b) — PARKED `@owner-gated` on the
-  TODO line by handoff C2 2026-10-23 (id:a760). The gate provably cannot fire: it
-  needs ≥5 verifier-override cases from a verifier that never shipped (N9d closed via
-  Gate C). Archival reference, not backlog; reviving it needs a design meeting
-  (allow+deny precedence unresolved), not an executor.
+  TODO line by handoff C2 2026-10-23 (id:a760). The park STANDS but its stated reason was
+  WRONG and is corrected by relay review 2026-10-23 (REVIEW_ME id:0b30): the gate cannot
+  fire because the verifier is DORMANT, not because it never shipped. `verifier.py` landed
+  2026-05-12 (811fa00, d9ad759), core zkm's `cli.py` exposes `--with-verifier`, and
+  `tests/test_verifier.py` is green; what holds is ARCHITECTURE.md section 7 -- the
+  verifier is in no DEFAULT path, so no verifier-override cases accrue. Archival
+  reference, not backlog; reviving it needs a design meeting (allow+deny precedence
+  unresolved), not an executor.
 - **§Precision doctrine + currency extension bar in `ner.md`** (TODO id:b99e +
   id:f40c, `[INPUT — meeting]`) — gated on a placement decision: the target file
   `docs/ner.md` lives in **core zkm**, not this repo, so a zkm-ner executor
   cannot edit it (relay invariant: no cross-repo edits). See the REVIEW_ME box.
-  An apex DQ triage tagged them `[ROUTINE]` 2026-07-02; review retagged to
-  `[HARD — meeting]` the same day (mis-tag — un-executable here as written).
+  Re-verified by relay review 2026-10-23: `~/src/zkm/docs/ner.md` exists, this repo has
+  no `docs/` directory. An apex DQ triage tagged them `[ROUTINE]` 2026-07-02; review
+  retagged them off the pool lane onto the meeting lane the same day (the triage tag was
+  a mis-tag -- un-executable here as written).
 
 ## Executable queue state (handoff C2, 2026-10-23)
 
