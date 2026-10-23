@@ -44,3 +44,22 @@ their roadmap items (a1c2, 2b76, 2512, df05) are closed and verified green.
   rather than writing a red spec that would prematurely commit to approach (A). Meeting
   should pick A/B and, if A, the drop granularity (header-only vs cell-content heuristic).
   (Qualified — reverse-handoff — by relay review 2026-07-12.)
+
+- [ ] **This repo now has ZERO pool-dispatchable work, and ONE of its four open items is
+  cheap for you to discharge today: id:76fd.** Handoff C2 (2026-10-23) settled the last
+  three untagged TODO items, so `unpromoted-scan.sh` reports 0 promote / 0 surface and the
+  pool will correctly classify zkm-ner idle from here on. The queue is not drained by
+  accident -- it is four items, all on owner lanes: id:b99e + id:f40c + id:a4bd need the
+  `/meeting` calls the two boxes above describe, and id:6f3a / id:5a0b are parked
+  `@owner-gated` behind gates that cannot currently fire. **id:76fd is different and needs
+  no meeting**: it is pure hygiene (17 legacy `relay-ckpt-*` tags still sit in
+  `refs/tags/`, so `git describe --tags` names a checkpoint instead of a release), the
+  fleet migration is already owner-approved (2026-10-01), and the only reason relay cannot
+  do it is that every step pushes. The ROADMAP item carries the three commands in order and
+  a machine-checkable acceptance. **Judgment to confirm or correct:** I tagged it
+  `[INPUT - access]` rather than `[MECHANICAL]`. A mechanical-daemon run could technically
+  execute it, but step 3 deletes tags on a PUBLIC remote
+  (`github.com/zommuter/zkm-ner`), which is irreversible from the daemon's side and needs
+  live push credentials -- so I put it on the human lane. Say so if you would rather it
+  were daemon-run, and it can be re-laned with an A2 recipe.
+  (Handoff C4, 2026-10-23.)
