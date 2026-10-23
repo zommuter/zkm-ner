@@ -65,3 +65,24 @@ their roadmap items (a1c2, 2b76, 2512, df05) are closed and verified green.
   (Handoff C4, 2026-10-23.)
 
 - [ ] **84 persisting relay-doctor findings present (not re-boxed); revisit when convenient** -- updated 2026-10-23; ids: id:ddb9, id:b99e, id:a4bd, id:2d17, id:95b7, id:0d9d, id:2b4b, id:ba95, id:8a76, id:4431, id:05eb, id:7210, id:6699, id:46f6, id:3a41, id:8711, id:1b1a, id:6603, id:6d7e, id:34b7, id:e7c1, id:20f3, id:5a0f, id:678e; 64 without an id; see them in full: `~/.claude/skills/relay/scripts/relay-doctor.sh "$(pwd)"` (review.md 4b, owner-ratified 2026-10-08, decision 33) <!-- relay-doctor-persisting -->
+
+- [ ] **All 14 NEW relay-doctor findings this review are one class: the `TODO.md` lines
+  the 2026-10-23 handoff lengthened, four of them now far over the 500-char grammar
+  budget, and nothing in this repo enforces that budget.** Head length measured today:
+  id:76fd 2320, id:5a0b 1173, id:6f3a 1088, id:b99e 578 (id:f40c is 349, under budget,
+  and contributes only the shape-new / title-long pair; id:a4bd at 893 is a PERSISTING
+  finding, not new). The handoff appended its park/lane reasoning inline, which is why
+  they grew; the reasoning itself is
+  correct and I verified each claim (see the review report). Two reasons this is a box and
+  not a fix: (1) the grammar ratchet is INERT here, with no baseline installed
+  (dotclaude-skills id:ddb9), so the findings are advisory and nothing regresses today;
+  (2) the remedy is the ratified line-shrink format (dotclaude-skills id:0d7c, migration
+  id:55f6), which relocates head prose into `docs/ledger-notes/<id>.md`, and onboarding
+  another repo to that format is a fleet decision, not something a review child should
+  take unilaterally. Measured, so the cost is known:
+  `python3 ~/src/dotclaude-skills/tools/ledger-shrink.py --file TODO.md --root . --dry-run`
+  reports 5 of 6 item lines over budget and would take `TODO.md` from 7087 to 1983 chars
+  with no lane change. **Decision wanted:** onboard zkm-ner to the
+  line-shrink format (and install the conformance baseline so the ratchet is live), or
+  leave the long lines and accept the standing findings. (Relay review 2026-10-23.)
+  <!-- id:0cdc -->

@@ -93,9 +93,15 @@ Each filter layer maps to a pollution class identified in the N9 pilots:
   must re-extract.
 - `model_version` concatenates spaCy model versions + per-layer filter versions.
   Forgetting to bump it is the classic failure mode here (see CLAUDE.md gotchas).
-- Known coherence gap: `scrub()` edits frontmatter but not the cache, so a
-  full-sweep convert can resurrect scrub-removed entities whose removal logic
-  lives only in scrub (isolated-POS, verifier verdicts). ROADMAP id:7b4e.
+- The scrub/cache coherence gap is CLOSED (ROADMAP id:7b4e, decided
+  `~/src/zkm/docs/meeting-notes/2026-06-23-1807-zkm-amendments-removal-coherence.md`
+  D1), and deliberately NOT by making `scrub()` write the cache: the cache stays
+  immutable and single-writer. `scrub(dry_run=False)` records a
+  `(scope, type, value)` tombstone under `<store>/.zkm-state/`
+  (`src/zkm_ner/tombstone.py`), and `convert()` filters the cached entity set
+  through it before `emit_set`, so a later full-sweep convert cannot resurrect a
+  scrub-removed entity whose removal logic lives only in scrub (isolated-POS,
+  verifier verdicts). Making scrub rewrite the cache is the rejected alternative.
 
 ## 6. Scrub — the only removal path
 
