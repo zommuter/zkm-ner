@@ -97,7 +97,9 @@ tests/                  # pytest; conftest provides make_store / make_md helpers
 
 Follows the zkm polyrepo rule: every `pyproject.toml` version change is tagged
 `vX.Y.Z` in the same commit (loose-0.x: patch = bugfix only, minor = anything else).
-Bump `plugin.yaml` (both copies) and `PLUGIN_VERSION` together with pyproject.
+Bump `plugin.yaml` (both copies) together with pyproject. `PLUGIN_VERSION` needs
+no edit: since id:df05 it derives from package metadata with the packaged
+`plugin.yaml` as fallback (see the Gotchas entry).
 
 ## Relay contract <!-- relay-executor contract v26 -->
 
