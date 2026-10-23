@@ -6,8 +6,11 @@ via `zkm.amendments`. **Amender pattern**: `convert()` always returns `[]` and
 never writes a document body.
 
 See `ARCHITECTURE.md` for design decisions with rationale and rejected alternatives.
-See `ROADMAP.md` for the executor-facing task queue. The central work ledger is
-`~/src/zkm/TODO.md` (N-prefix items); this repo's `TODO.md` is a stub pointing there.
+See `ROADMAP.md` for the executor-facing task queue. `TODO.md` in THIS repo is the
+plugin's own work ledger (per-plugin topology Option B, decided 2026-06-30 --
+`~/src/zkm/docs/meeting-notes/2026-06-30-1004-per-plugin-todo-topology-revisited.md`);
+it is NOT a stub. Only cross-cutting work (the γ schema, NER-doctrine review boxes
+spanning zkm-social + zkm-ner) stays in the central `~/src/zkm/TODO.md`.
 
 ## Commands
 
@@ -48,9 +51,11 @@ tests/                  # pytest; conftest provides make_store / make_md helpers
 ## Gotchas (hard-won; do not rediscover)
 
 - **Two `plugin.yaml` copies** (repo root for filesystem discovery, `src/zkm_ner/`
-  for the wheel) and the `PLUGIN_VERSION` constant in `src/zkm_ner/convert.py`
-  must stay in sync with `pyproject.toml` `version`. They have drifted before
-  (see ROADMAP id:df05).
+  for the wheel) must stay in sync with `pyproject.toml` `version`. They have
+  drifted before. `PLUGIN_VERSION` in `src/zkm_ner/convert.py` is NO LONGER a
+  hand-maintained constant (id:df05, closed): it reads
+  `importlib.metadata.version("zkm-ner")` and falls back to the packaged
+  `plugin.yaml`, so a bump touches pyproject + both yaml copies only.
 - **`model_version()` is a cache key.** Any change that alters extraction output
   distribution (new filter, regex fix, stoplist entry) MUST bump the matching
   `…-vN` component in `src/zkm_ner/version.py`, or stale cached results survive.
@@ -59,8 +64,14 @@ tests/                  # pytest; conftest provides make_store / make_md helpers
   salutation_block`** — frontmatter-only amendments (tags, etc.) must NOT bust
   the cache; adding/changing a signature or salutation block must.
 - **Set-union amendment merge cannot remove entities.** `zkm scrub ner` is the
-  only removal path. Known gap: scrub does not rewrite the extraction cache, so
-  a later full-sweep convert can resurrect scrub-removed entities (ROADMAP id:7b4e).
+  only removal path. The old resurrection gap (a later full-sweep convert
+  re-emitting scrub-removed entities from the cache) is CLOSED, by TOMBSTONES and
+  NOT by cache rewriting: the cache stays immutable / single-writer by decision
+  (id:7b4e D1, `~/src/zkm/docs/meeting-notes/2026-06-23-1807-zkm-amendments-removal-coherence.md`).
+  `scrub(dry_run=False)` records a `(scope, type, value)` tombstone under
+  `<store>/.zkm-state/` (`src/zkm_ner/tombstone.py`) and `convert` filters the
+  cached set through it. Never "fix" a resurrection by making scrub write the
+  cache -- that is the rejected alternative.
 - **Root-shim import in tests**: `tests/conftest.py` prepends the repo root to
   `sys.path`; older tests do `from convert import convert` (the shim), newer ones
   import `zkm_ner.*`. Both resolve to the same module objects only for
@@ -88,7 +99,7 @@ Follows the zkm polyrepo rule: every `pyproject.toml` version change is tagged
 `vX.Y.Z` in the same commit (loose-0.x: patch = bugfix only, minor = anything else).
 Bump `plugin.yaml` (both copies) and `PLUGIN_VERSION` together with pyproject.
 
-## Relay contract <!-- relay-executor contract v6 -->
+## Relay contract <!-- relay-executor contract v26 -->
 
 This repo is managed by a reviewer/executor relay. Load `/relay executor` before
 working on any item, then follow its rules exactly.
