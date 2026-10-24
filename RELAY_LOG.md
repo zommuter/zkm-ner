@@ -238,3 +238,9 @@ verdict unknown). bump_level `patch`: the window closes nothing and changes no `
 nothing in it is user-observable, and `patch` is returned deliberately rather than `""` to
 keep the no-`bump_policy` fleet default from minting an undeserved minor.
 [id:bc31,458d,47b1,0cdc,5a0b,b99e]
+
+## 2026-10-24 -- executor (sonnet)
+
+Worked id:bc31 -- dropped `uv.lock` from .gitignore and committed the lockfile (copied from the main checkout, where `uv lock --check` passed; `uv lock` cannot run in a worktree because the editable `../..` zkm source resolves outside the repo).
+refactor: none needed -- two-line config change plus a generated lockfile.
+Friction: none.
