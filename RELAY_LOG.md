@@ -248,3 +248,53 @@ Friction: none.
 ## 2026-10-24 15:27 -- executor (sonnet, relay-loop)
 
 bc31: uv.lock now tracked (removed from .gitignore, lockfile committed); version-bump.sh git add no longer aborts; pytest 323 green [id:bc31]
+
+## 2026-10-24 16:06 -- reviewer (claude-opus-5, relay-loop)
+
+Fifth unit on the window `c503b44..`, and the FIRST one whose predecessor integrate
+completed: the audit watermark finally advances from `relay-ckpt-20260712-2123` once this
+review checkpoints. id:bc31 VERIFIED GREEN by genuine implementation, not by weakening the
+spec: the item text in `ROADMAP.archive.md:151-155` is byte-identical to the text as
+authored in `fd69cae` with only the checkbox flipped, and the implementing commit
+`fd3b3e9` does exactly what the acceptance names (drops the `uv.lock` line from
+`.gitignore`, commits the 2166-line lockfile in the SAME commit). Re-derived from the
+filesystem rather than from the commit message: `git check-ignore -v -- uv.lock` exits 1,
+`git ls-files -- uv.lock` prints `uv.lock`, the item's own done-check
+(`PYTHONPATH=src .venv/bin/python -m pytest -q tests/test_lockfile_tracked_bc31.py`) passes
+2/2 verbatim, and `uv run --no-sync pytest -q` in THIS worktree is 323 passed / 0 skipped /
+0 failed. 2a: the one gaming-scan line, `ADDED_SKIP:tests/test_lockfile_tracked_bc31.py:46`,
+is surfaced as required and judged BENIGN, not a flag worth a reopen -- it is
+`pytest.skip("not a git checkout (sdist/wheel tree)")` inside `_require_git_repo()`, guarded
+on `git rev-parse --git-dir` failing, so in any git checkout it cannot fire and mask the two
+assertions; the suite's 0-skip count is the evidence rather than the code reading. 2b: no
+test was MODIFIED in the window (the only test change is this file's addition), so there is
+no resurrection case; 2b.6's `friction:` line is honest and checkable -- `uv lock` genuinely
+cannot run here because the editable `../..` zkm source resolves outside the worktree, and
+the copied lockfile is VALID, which I confirmed the only way available, read-only in the
+main checkout: `uv lock --check` resolves 103 packages and exits 0, and `uv.lock` plus
+`pyproject.toml` agree at 0.20.0. 2c: the pre-close line carries no `[host:]` tag. 2d
+over-reach: the diff is a strict subset, not a superset, of what the cited source (the fleet
+bump-includes-lockfile rule plus REVIEW_ME id:458d) authorized -- one `.gitignore` line and
+one generated file, with the paired fleet-side hardening correctly left to routed:47b1 and
+NOT done here. 3: pytest named and run green; SKIPPED-TIER: BDD `features/` -- no runner is
+pinned (no `behave`/`pytest_bdd` in `pyproject.toml`, no `steps/`, no `environment.py`,
+`features/` holds only the one file), so its scenarios are a human checklist. Correcting the
+previous paragraph's count on the record: `grep -c '^\s*Scenario' features/zkm-ner-cli.feature`
+is 7, not 10. 4: contract pointer v26 == canonical v26; no new spec drift (no doc mentions
+`uv.lock` or the lockfile, so nothing went stale when it became tracked). 4b: the digest's 14
+NEW relay-doctor findings are again the identical TODO-grammar class that box id:0cdc already
+carries, "new" only because the window ref had not advanced, so they are named and NOT
+re-boxed; the environment line (verdict-invariant replay) reads OK with
+`actionable_routine_open=0`, which now matches reality again; the persisting box was upserted
+mechanically at 94. orphan-scan's two UNMARKED-GATE hits (id:5a0b, id:b99e) take the "confirm
+the gate" branch a third time rather than a typed `gated-on:` edge, because neither gate has
+an item to point at and id:d6b1 forbids inventing one. 4c archive pass: nothing to archive
+(all 7 boxes open). 5: rewrote the stale "Executable queue state" section, which still
+claimed ONE open `[ROUTINE]`; appended the dated outcome to REVIEW_ME id:458d, whose
+"deliberately 2-red suite" clause is now false and whose judgment request has become a revert
+question rather than a choice. 5b: no unqualified ledger additions -- every NEW-OPEN line in
+the window already carries an owner lane from handoff C2. `context-budget.sh --self` hit the
+id:6d7e multi-match refusal again (5 sibling transcripts share the worktree marker; fail-open
+verdict unknown). bump_level `patch`: v0.20.0 already minted this window's minor, and
+everything this unit merges is ledger-only.
+[id:bc31,458d,0cdc,5a0b,b99e,76fd]

@@ -94,6 +94,21 @@ their roadmap items (a1c2, 2b76, 2512, df05) are closed and verified green.
   id:bc31 as wont-fix, and routed:47b1 becomes the only fix. Note the suite is
   deliberately 2-red until one of those two things happens -- that is the red-spec
   convention this ROADMAP declares, not a regression. (Relay review 2026-10-23.)
+  **UPDATE (relay review 2026-10-24): the remedy LANDED and the loop is broken.** An
+  executor took the first path in commit `fd3b3e9` -- dropped the `uv.lock` line from
+  `.gitignore` and committed the 2166-line lockfile in the SAME commit, which is what the
+  acceptance asked for. Verified here, not taken from the commit message:
+  `git check-ignore -v -- uv.lock` exits 1, `git ls-files -- uv.lock` prints `uv.lock`, and
+  `uv lock --check` in the main checkout resolves 103 packages clean, so the copied lockfile
+  is valid and in sync with `pyproject.toml`. The integrate that followed is the first one to
+  complete: v0.20.0 is released, `CHANGELOG.md` has its first entry, and checkpoint
+  `relay-ckpt-20261024-1527` exists where `git for-each-ref refs/relay/ckpt/` was empty. The
+  suite is 323/323 with ZERO skips, so the sentence above about a deliberately 2-red suite is
+  now STALE. Your call is still yours, but it is now a REVERT rather than a choice: if you do
+  deliberately keep this plugin's lockfile out of git, say so and the `.gitignore` line plus
+  `tests/test_lockfile_tracked_bc31.py` come back out. routed:47b1, the fleet-side hardening
+  so that no repo can lose an integrate this way again, is untouched and still pending in
+  dotclaude-skills.
   <!-- id:458d -->
 
 - [ ] **94 persisting relay-doctor findings present (not re-boxed); revisit when convenient** -- updated 2026-10-24; ids: id:ddb9, id:b99e, id:a4bd, id:2d17, id:95b7, id:2b9b, id:0eb9, id:4cb1, id:8f5b, id:9582, id:a641, id:5d99, id:04ec, id:0d9d, id:2b4b, id:ba95, id:8a76, id:3801, id:6059, id:4f40, id:678e; 74 without an id; see them in full: `~/.claude/skills/relay/scripts/relay-doctor.sh "$(pwd)"` (review.md 4b, owner-ratified 2026-10-08, decision 33) <!-- relay-doctor-persisting -->

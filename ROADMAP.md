@@ -47,21 +47,23 @@ test pinning that string) in the same commit.
   retagged them off the pool lane onto the meeting lane the same day (the triage tag was
   a mis-tag -- un-executable here as written).
 
-## Executable queue state (relay review 2026-10-23, 18:30)
+## Executable queue state (relay review 2026-10-24, 16:06)
 
-ONE open `[ROUTINE]` item: id:bc31, filed by this review because the relay's own
-integrate step has been failing on this repo all day (see the item). No `[HARD]`
-and no `[MECHANICAL]` items.
+ZERO open `[ROUTINE]`, `[HARD]` and `[MECHANICAL]` items. id:bc31, the one
+`[ROUTINE]` item the 2026-10-23 review filed, is CLOSED and archived: `.gitignore`
+no longer ignores `uv.lock`, the lockfile is tracked, its done-check
+(`tests/test_lockfile_tracked_bc31.py`, 2 tests) passes, and the full pytest suite is
+323/323 with zero skips. The relay loop it was filed against is demonstrably broken:
+v0.20.0 released, first `CHANGELOG.md` entry written, and checkpoint
+`relay-ckpt-20261024-1527` minted where `refs/relay/ckpt/` had been empty since
+2026-07-12.
 
-Everything below this line described the queue as handoff C2 left it at 15:39 and
-is still true of the FOUR owner-lane items; only the "ZERO `[ROUTINE]`" count is
-superseded by id:bc31.
-
-Every other open item carries an owner lane (`[INPUT - access]` for
-id:76fd, `[INPUT — meeting]` for id:b99e / id:f40c / id:a4bd) or is parked
-`@owner-gated` (id:6f3a, id:5a0b), so `unpromoted-scan.sh` reports 0 promote and
-0 surface. Apart from id:bc31 there is nothing for the pool to pick up until an owner
-lane is discharged, which
-is why C3 authored no RED spec this round (there is no `[ROUTINE]` item to spec) and
-C4 is skipped (no user-facing surface beyond the `zkm convert ner` CLI, whose
-journeys the pytest suite already covers end to end).
+The four remaining open items all carry an owner lane -- three meeting-lane
+(id:b99e, id:f40c, id:a4bd) and one access-lane (id:76fd) -- and two more are parked
+`@owner-gated` on the TODO side (id:6f3a, id:5a0b), so `unpromoted-scan.sh` reports 0
+promote and 0 surface and the pool correctly classifies this repo idle. There is
+nothing for an executor to pick up until an owner lane is discharged; id:76fd is the
+cheapest one (pure tag hygiene, fleet migration already owner-approved, blocked only
+because every step pushes). The BDD tier stays human-only: `features/zkm-ner-cli.feature`
+declares 7 `@manual` scenarios and this repo pins no BDD runner, so they are a checklist,
+never a green claim.
