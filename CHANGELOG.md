@@ -6,3 +6,7 @@
      at integrate (id:e647) supplies the version. Started from now; history is NOT backfilled
      (per-close tags are unrecoverable). Design: dotclaude-skills
      docs/meeting-notes/2026-07-17-1541-semver-trigger-and-fleet-changelog.md (D2/D4). -->
+
+## v0.20.0 -- 2026-10-24
+
+- bc31: uv.lock now tracked (removed from .gitignore, lockfile committed); version-bump.sh git add no longer aborts; pytest 323 green (id:bc31)
