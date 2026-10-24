@@ -244,3 +244,7 @@ keep the no-`bump_policy` fleet default from minting an undeserved minor.
 Worked id:bc31 -- dropped `uv.lock` from .gitignore and committed the lockfile (copied from the main checkout, where `uv lock --check` passed; `uv lock` cannot run in a worktree because the editable `../..` zkm source resolves outside the repo).
 refactor: none needed -- two-line config change plus a generated lockfile.
 Friction: none.
+
+## 2026-10-24 15:27 -- executor (sonnet, relay-loop)
+
+bc31: uv.lock now tracked (removed from .gitignore, lockfile committed); version-bump.sh git add no longer aborts; pytest 323 green [id:bc31]
