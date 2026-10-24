@@ -298,3 +298,7 @@ id:6d7e multi-match refusal again (5 sibling transcripts share the worktree mark
 verdict unknown). bump_level `patch`: v0.20.0 already minted this window's minor, and
 everything this unit merges is ledger-only.
 [id:bc31,458d,0cdc,5a0b,b99e,76fd]
+
+## 2026-10-24 16:09 -- reviewer (claude-opus-5, fable-standin, relay-loop)
+
+review zkm-ner: id:bc31 VERIFIED GREEN by genuine implementation (archived item text byte-identical to as-authored, done-check 2/2 verbatim, suite 323 passed/0 skipped, lockfile valid per uv lock --check), so the all-day integrate loop is broken and the audit watermark finally advances; one gaming-scan ADDED_SKIP surfaced and judged benign (conditional non-git-tree guard, 0 skips observed); BDD tier recorded SKIPPED (no runner pinned, 7 @manual scenarios, correcting the prior count of 10); queue-state section corrected to ZERO dispatchable, id:458d updated with the landed outcome; 14 "new" relay-doctor findings are box id:0cdc's class, not re-boxed; verified_green=[bc31] gaming_flags=["bc31: ADDED_SKIP tests/test_lockfile_tracked_bc31.py:46 -- benign, not reopened"] reopened=[] [id:bc31]
