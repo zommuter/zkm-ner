@@ -2173,7 +2173,7 @@ dev = [
 
 [[package]]
 name = "zkm-ner"
-version = "0.20.1"
+version = "0.20.2"
 source = { editable = "." }
 dependencies = [
     { name = "dateparser" },
