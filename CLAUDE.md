@@ -25,6 +25,18 @@ This repo must live at `plugins/zkm-ner/` inside a zkm core checkout — the
 editable dep is `zkm = { path = "../..", editable = true }` in `[tool.uv.sources]`.
 A standalone clone will not `uv sync`.
 
+**In a relay worktree `uv sync` CANNOT work** (measured 2026-12-05): a worktree
+lives at `~/.cache/relay/worktrees/zkm-ner/<branch>/`, so `../..` is the worktree
+pool directory and not a zkm checkout, and the spaCy model wheels need network.
+Run a worktree's tests with the main checkout's interpreter instead:
+`~/src/zkm/plugins/zkm-ner/.venv/bin/python -m pytest <paths>` from the worktree
+root (`tests/conftest.py` prepends the worktree root to `sys.path`, so worktree
+sources and worktree data files are what get read). Note the one thing this does
+NOT refresh: `importlib.metadata.version("zkm-ner")` comes from the main
+checkout's editable install, so a test that compares a file against *package
+metadata* is reading the main checkout's last `uv sync`, not this worktree's
+`pyproject.toml`.
+
 ## Layout
 
 ```
@@ -101,7 +113,9 @@ Bump `plugin.yaml` (both copies) together with pyproject. `PLUGIN_VERSION` needs
 no edit: since id:df05 it derives from package metadata with the packaged
 `plugin.yaml` as fallback (see the Gotchas entry).
 
-## Relay contract <!-- relay-executor contract v26 -->
+## Relay contract <!-- relay-executor contract v29 -->
 
-This repo is managed by a reviewer/executor relay. Load `/relay executor` before
-working on any item, then follow its rules exactly.
+This repo is managed by a reviewer/executor relay. Read
+`~/.claude/skills/relay/references/executor-contract.md` (in the dotclaude-skills
+checkout: `relay/references/executor-contract.md`) before working on any item, then follow
+its rules exactly. Do not invoke the relay skill: it injects the orchestrator, not the contract.
