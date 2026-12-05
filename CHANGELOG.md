@@ -7,6 +7,10 @@
      (per-close tags are unrecoverable). Design: dotclaude-skills
      docs/meeting-notes/2026-07-17-1541-semver-trigger-and-fleet-changelog.md (D2/D4). -->
 
+## v0.22.0 -- 2026-12-05
+
+- Re-minted zkm-ner ledger token 76fd to 782f66 (TODO/ROADMAP/REVIEW_ME, formerly-76fd provenance); remint tests 9 passed (id:540b93)
+
 ## v0.21.0 -- 2026-12-05
 
 - ed5282: re-minted zkm-ner token 5a0b to 4d6f70 across TODO/ROADMAP/REVIEW_ME; 4 remint_4d6f70 tests pass (id:ed5282)
