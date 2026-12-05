@@ -177,4 +177,11 @@ The plugin is discoverable two ways: entry point `zkm.plugins:ner → zkm_ner`
 (wheel install) and the repo-root `convert.py` shim + `plugin.yaml`
 (filesystem/dev install, where core injects `src/` onto `sys.path`). Hence the
 duplicated `plugin.yaml` (root + `src/zkm_ner/`) — both must carry the pyproject
-version (drift guard: ROADMAP id:df05).
+version (drift guards: ROADMAP id:df05 against package metadata, id:01427c
+against `pyproject.toml` itself).
+
+Both copies carry the version as a hand-written literal, and the release bump
+edits only `pyproject.toml` and the lockfile, so a bump desynchronises them
+until something re-syncs them. Keeping them in step is therefore a bump-time
+step, not a one-off edit: ROADMAP id:01427c owns the in-repo sync script and
+id:ec156a owns wiring it in as the repo's relay `release_hook`.

@@ -207,26 +207,3 @@
   **Done-check**: `~/src/zkm/plugins/zkm-ner/.venv/bin/python -m pytest
   tests/test_ledger_id_remint.py -q -k remint_782f66` -- 5 passed. Measured RED by this
   handoff before promotion.
-
-- [x] [ROUTINE] **Resync both `plugin.yaml` copies with `pyproject.toml`, and make the drift guard metadata-independent** <!-- id:01427c -->
-  Measured 2026-12-05: `pyproject.toml` says
-  `0.20.1`, both `plugin.yaml` copies say `0.19.0`. The existing guard
-  `tests/test_version_consistency.py` compares each manifest against
-  `importlib.metadata.version("zkm-ner")`, which in an editable install reports whatever
-  the last `uv sync` wrote -- so the guard can read GREEN while the shipped manifests are
-  stale (exactly the "green while the real goal is wrong" shape). It happens to be RED
-  today only because the main checkout was synced after the v0.20.1 bump.
-  **Acceptance**:
-  (1) repo-root `plugin.yaml` and `src/zkm_ner/plugin.yaml` both carry the version string
-  in `pyproject.toml` `[project] version`, byte-equal to it;
-  (2) `tests/test_version_consistency.py` additionally asserts each copy against the
-  version parsed DIRECTLY from `pyproject.toml` with `tomllib` -- no
-  `importlib.metadata` in those two assertions (they are authored RED by this handoff;
-  keep them, do not weaken them);
-  (3) `pyproject.toml`'s version is NOT changed by this item -- the manifests lag, the
-  package version is canonical, so this is not a release and needs no tag;
-  (4) `src/zkm_ner/version.py` `model_version()` is NOT touched: nothing here changes
-  extraction output, so the cache key must stay put.
-  **Done-check**: `~/src/zkm/plugins/zkm-ner/.venv/bin/python -m pytest
-  tests/test_version_consistency.py -q` -- 5 passed, 0 failed (today: 2 failed, 3 passed
-  after this handoff's two added assertions).

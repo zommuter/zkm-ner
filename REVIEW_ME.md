@@ -134,6 +134,18 @@ their roadmap items (a1c2, 2b76, 2512, df05) are closed and verified green.
   with no lane change. **Decision wanted:** onboard zkm-ner to the
   line-shrink format (and install the conformance baseline so the ratchet is live), or
   leave the long lines and accept the standing findings. (Relay review 2026-10-23.)
+  **UPDATE (relay review 2026-12-06): the same class is back as 18 of this review's 21 NEW
+  relay-doctor findings, and the decision below is still the only thing that would retire
+  it.** They are `length-over-budget` / `length-unshrinkable` / `shape-new` /
+  `grammar-item-title-long` triples on five `TODO.md` lines: id:4d6f70 and id:782f66 (the
+  two re-minted lines -- the token changed, so the finding text changed and the set diff
+  reports them as new), the two ticked re-mint items id:ed5282 / id:540b93, the ticked
+  id:01427c, and id:aeb97f, which the 2026-12-05 handoff added at 1275 chars. Nothing
+  regressed: there is still no conformance baseline installed here, which is why every line
+  reads "not baselined" and why the findings stay advisory. The other 3 new findings are the
+  two `marker-excluded` lines for the real `@owner-gated` parks (id:4d6f70, id:aeb97f),
+  which I checked are genuine gates and not prose naming the marker, plus their summary
+  line. 74 findings persist, carried by the mechanical box above.
   <!-- id:0cdc -->
 
 - [ ] **Two calls from the 2026-12-05 handoff, both reversible, neither urgent.** (1) **I
@@ -183,3 +195,31 @@ their roadmap items (a1c2, 2b76, 2512, df05) are closed and verified green.
   confirm the original 2026-05-12 intent was "dormant" rather than something else -- e.g.
   that the Gate C closure deliberately left the code in and unwired. (Relay review
   2026-10-23.) <!-- id:0b30 -->
+
+- [ ] **I REOPENED a closed item, and the reason is a loop you may want closed at the fleet
+  level instead: every release bump re-breaks this repo's `plugin.yaml` drift guard.**
+  Measured at HEAD, not taken from a commit message: `pyproject.toml` says `0.23.0`, both
+  `plugin.yaml` copies say `0.22.0`, and
+  `~/src/zkm/plugins/zkm-ner/.venv/bin/python -m pytest tests/test_version_consistency.py -q`
+  is 1 passed / 4 failed. Sequence: the executor resynced both copies to the then-current
+  `0.22.0` (commit `4400c42`) and reported honestly in `RELAY_LOG.md` that the item's
+  done-check ("5 passed") was NOT reached, 2 passed and 3 failed; the integrate that merged
+  it then minted **v0.23.0** (commit `11820aa`) in the same run, and `version-bump.sh` edits
+  `pyproject.toml` plus the lockfile only. So the drift the item exists to remove was back
+  within one commit of its close. **What I did**: reopened ROADMAP id:01427c (moved out of
+  `ROADMAP.archive.md`, TODO twin unticked) and gave it the durable half -- a
+  `scripts/sync-plugin-version.py` written to the relay `release_hook` contract -- and filed
+  the owner-only remainder as id:ec156a `[INPUT - access]`: record the hook in
+  `~/.config/relay/relay.toml` and run `uv sync` in the main checkout. **Judgment to confirm
+  or correct, three parts.** (1) I reopened rather than filing a fresh item, because the
+  acceptance was point-in-time and a second resync would be re-broken by v0.24.0; say so if
+  you would rather have the close stand and the sync be new work. (2) I did NOT reopen
+  `roadmap:df05` ("single-source the plugin version"), although its two
+  `*_matches_package_metadata` assertions are also red and its claim is not literally true:
+  the two `plugin.yaml` copies still carry a hand-written literal, which is why the bump can
+  desynchronise them at all. I treated id:01427c's acceptance (5) as subsuming it. (3) The
+  remaining red of those two is an environment artifact -- `importlib.metadata` reports the
+  main checkout's last `uv sync`, 0.20.1 -- so it is in id:ec156a, not in executor scope. A
+  smaller note for the record: id:01427c cites no ratified source outside this repo
+  (review.md 2d.5); its basis is the handoff's own measurement, which I re-derived, so I let
+  that pass rather than box it separately. (Relay review 2026-12-06.)
