@@ -20,29 +20,6 @@ test pinning that string) in the same commit.
 
 - [ ] [INPUT - access] [INBOUND routed:eeb3 from dotclaude-skills 2026-10-01] Retire the 17 legacy relay checkpoint TAGS from `refs/tags/` into `refs/relay/ckpt/` (dotclaude-skills id:8206; owner-approved fleet migration 2026-10-01) so `git describe --tags` reports a release and not a checkpoint. **Why the access lane and not the pool lane:** every remaining step PUSHES, and a relay child never pushes. **Acceptance**: `git for-each-ref 'refs/tags/relay-ckpt-*' 'refs/tags/fable-ckpt-*'` is empty locally, and `git ls-remote --tags github | grep -c ckpt` is 0. **Owner run, in order**: (1) `~/.claude/skills/relay/scripts/ckpt-migrate.sh ~/src/zkm/plugins/zkm-ner` -- dry run, expect 0 conflicts, exit 3 means conflicts so STOP and hand back; (2) the same command with `--apply --remote origin` (origin is fievel, private); (3) `git push github --delete $(git for-each-ref --format='%(refname:short)' 'refs/tags/relay-ckpt-*' 'refs/tags/fable-ckpt-*')`, after checking every name matches `^(relay|fable)-ckpt-[0-9]{8}-[0-9]{4}(-[0-9]+)?$`; github is https://github.com/zommuter/zkm-ner.git, the obviously-public case the inbound item pre-approves for deletion. Hygiene only -- relay readers handle both namespaces, so nothing is incorrect until it is done. Re-minted 2026-12-05 by id:540b93 (formerly-76fd). <!-- id:782f66 -->
 
-- [x] [ROUTINE] **Resync both `plugin.yaml` copies with `pyproject.toml`, and make the drift guard metadata-independent** <!-- id:01427c -->
-  Measured 2026-12-05: `pyproject.toml` says
-  `0.20.1`, both `plugin.yaml` copies say `0.19.0`. The existing guard
-  `tests/test_version_consistency.py` compares each manifest against
-  `importlib.metadata.version("zkm-ner")`, which in an editable install reports whatever
-  the last `uv sync` wrote -- so the guard can read GREEN while the shipped manifests are
-  stale (exactly the "green while the real goal is wrong" shape). It happens to be RED
-  today only because the main checkout was synced after the v0.20.1 bump.
-  **Acceptance**:
-  (1) repo-root `plugin.yaml` and `src/zkm_ner/plugin.yaml` both carry the version string
-  in `pyproject.toml` `[project] version`, byte-equal to it;
-  (2) `tests/test_version_consistency.py` additionally asserts each copy against the
-  version parsed DIRECTLY from `pyproject.toml` with `tomllib` -- no
-  `importlib.metadata` in those two assertions (they are authored RED by this handoff;
-  keep them, do not weaken them);
-  (3) `pyproject.toml`'s version is NOT changed by this item -- the manifests lag, the
-  package version is canonical, so this is not a release and needs no tag;
-  (4) `src/zkm_ner/version.py` `model_version()` is NOT touched: nothing here changes
-  extraction output, so the cache key must stay put.
-  **Done-check**: `~/src/zkm/plugins/zkm-ner/.venv/bin/python -m pytest
-  tests/test_version_consistency.py -q` -- 5 passed, 0 failed (today: 2 failed, 3 passed
-  after this handoff's two added assertions).
-
 ## Gated — do NOT execute (listed for visibility only)
 
 - **Empty-mapping frontmatter breaks the extraction cache** (TODO id:aeb97f) --
