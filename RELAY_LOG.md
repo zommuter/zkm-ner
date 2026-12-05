@@ -336,3 +336,27 @@ refactor: none needed -- two one-line manifest edits.
 ## 2026-12-05 22:59 -- executor (sonnet, relay-loop)
 
 Resynced both plugin.yaml copies to pyproject 0.22.0; the two metadata-independent guard tests now pass (id:01427c) [id:01427c]
+
+## 2026-12-06 -- reviewer (claude-opus-5, relay-loop)
+
+review zkm-ner: id:ed5282 and id:540b93 VERIFIED GREEN by genuine implementation (no
+executor commit touched a test file; `tests/test_ledger_id_remint.py` 9/9; both re-mints
+are a strict subset of the ratified rules -- dotclaude-skills REMINT-R1 and decision 27
+id:71a0f4, costlier side keeps the token, frozen records never rewritten -- and
+`RELAY_LOG.md` still carries `5a0b` / `76fd`, which two of the specs assert). id:01427c
+REOPENED: its own done-check is red at HEAD (`tests/test_version_consistency.py` 1 passed
+/ 4 failed), because the integrate that closed it minted v0.23.0 while both `plugin.yaml`
+copies stayed at 0.22.0 and `version-bump.sh` touches only `pyproject.toml` plus the
+lockfile; the item gained the durable half (a `release_hook`-shaped sync script) and the
+owner-only remainder was filed as id:ec156a `[INPUT - access]`. Two gaming-scan ADDED_SKIP
+lines surfaced and judged benign: both are handoff-authored (`41cc7e3`) guards that fire
+only if `RELAY_LOG.md` is absent, and it is tracked, so neither skipped in any run. 18 of
+the 21 new relay-doctor findings are box id:0cdc's long-ledger-line class (recorded in
+that box); 74 persist in the mechanical box. 5b: no unqualified ledger additions, every
+NEW-OPEN line in the window already carries an owner lane from handoff C2. Tiers: pytest
+RAN (5 failed, 329 passed; four in version-consistency, of which two are the id:01427c red
+and two are the main checkout's stale editable metadata, plus the parked core-zkm id:aeb97f
+red). SKIPPED-TIER: bdd -- `features/zkm-ner-cli.feature` declares `@manual` scenarios and
+this repo pins no BDD runner, so they stay an owner checklist. bump_level `patch`: nothing
+this review merges is user-observable and v0.23.0 already minted the window's minor.
+[id:ed5282,540b93,01427c,ec156a,0cdc]
