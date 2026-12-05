@@ -136,6 +136,31 @@ their roadmap items (a1c2, 2b76, 2512, df05) are closed and verified green.
   leave the long lines and accept the standing findings. (Relay review 2026-10-23.)
   <!-- id:0cdc -->
 
+- [ ] **Two calls from the 2026-12-05 handoff, both reversible, neither urgent.** (1) **I
+  routed a core-zkm bug instead of greening this repo's suite.** The one non-spec red here,
+  `test_convert_body_sha256_stable_after_frontmatter_amendment`, is a genuine core-zkm
+  defect: `_rewrite_frontmatter` branches on `post.metadata or not raw_fm.strip()`, so a
+  document whose frontmatter is a literal `{}` takes the id:d4b2 not-a-mapping path and the
+  whole original text, `---` boundaries included, is spliced back as BODY. The cache key
+  then moves and the extractor re-runs, which is exactly the invariant CLAUDE.md documents
+  as must-not-happen. I probed all three shapes: non-empty frontmatter and
+  no-frontmatter-at-all are correct, only the empty mapping breaks -- so real-world impact
+  is probably small, which is why this is a box and not an alarm. Routed to core zkm as
+  routed:f3c82c and parked here as id:aeb97f. **The alternative I rejected:** giving
+  `conftest.make_md` non-empty metadata would make this repo's suite 323-green in one line
+  while the defect keeps shipping. Say so if you would rather have the green suite now and
+  the core fix later, and that one-line change is the remedy. (2) **The two token re-mints
+  will edit the boxes above.** id:ed5282 / id:540b93 rewrite every reference to the two old
+  tokens in `TODO.md`, `ROADMAP.md`, the archives AND `REVIEW_ME.md` to the new tokens
+  `4d6f70` / `782f66`, keeping each old one only as `formerly-5a0b` / `formerly-76fd`. So
+  four lines of your existing boxes change wording; `RELAY_LOG.md` and `CHANGELOG.md` are
+  left untouched on purpose and a guard test asserts they still carry the old tokens. I
+  also chose 6-hex replacements, which is this repo's width per
+  `meeting/append.sh resolve_id_width` (no `.ledger-id-width` opt-out), not the 4-hex shape
+  most of this repo's older ids have. Say so if you want the review-queue prose left alone
+  or a 4-hex token instead; both are one-line changes to the ROADMAP acceptance before an
+  executor picks it up. (Handoff C4, 2026-12-05.) <!-- id:732084 -->
+
 - [ ] **A load-bearing ledger clause was FALSE: "a verifier that never shipped". The
   verifier shipped on 2026-05-12 and is reachable from the real CLI.** Evidence, all
   re-derived from the code this review, not from a doc: `src/zkm_ner/verifier.py` is a
