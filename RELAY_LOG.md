@@ -312,3 +312,7 @@ handoff zkm-ner C1-C4: 3 [ROUTINE] items promoted with red specs (both token re-
 Worked id:ed5282 -- re-minted the N9e denylist token 5a0b to 4d6f70 in TODO.md, ROADMAP.md and REVIEW_ME.md (formerly-5a0b kept as provenance); RELAY_LOG.md and CHANGELOG.md untouched. Done-check 4 passed; full suite still shows the other-item reds (782f66 re-mint, version_consistency, convert amendment) which are outside this unit.
 Friction: Edit on TODO.md/REVIEW_ME.md was denied by the classifier as a shared-ledger write, so those went through md-merge.py (update-ids regex_sub, replace-box).
 refactor: none needed -- ledger-only token rename.
+
+## 2026-12-05 21:20 -- executor (sonnet, relay-loop)
+
+ed5282: re-minted zkm-ner token 5a0b to 4d6f70 across TODO/ROADMAP/REVIEW_ME; 4 remint_4d6f70 tests pass [id:ed5282]
