@@ -117,7 +117,7 @@ test pinning that string) in the same commit.
   worktree cannot edit. Un-park by deleting the marker once L1 noise is measured.
   Both blocks re-verified by relay review 2026-10-23: `~/src/zkm/docs/entity-model.md`
   exists in core zkm and this repo has no `docs/` directory at all.
-- **N9e closed-loop learned denylist** (TODO id:5a0b) — PARKED `@owner-gated` on the
+- **N9e closed-loop learned denylist** (TODO id:4d6f70, formerly-5a0b) — PARKED `@owner-gated` on the
   TODO line by handoff C2 2026-10-23 (id:a760). The park STANDS but its stated reason was
   WRONG and is corrected by relay review 2026-10-23 (REVIEW_ME id:0b30): the gate cannot
   fire because the verifier is DORMANT, not because it never shipped. `verifier.py` landed
@@ -169,7 +169,7 @@ v0.20.0 released, first `CHANGELOG.md` entry written, and checkpoint
 
 The four remaining open items all carry an owner lane -- three meeting-lane
 (id:b99e, id:f40c, id:a4bd) and one access-lane (id:76fd) -- and two more are parked
-`@owner-gated` on the TODO side (id:6f3a, id:5a0b), so `unpromoted-scan.sh` reports 0
+`@owner-gated` on the TODO side (id:6f3a, id:4d6f70), so `unpromoted-scan.sh` reports 0
 promote and 0 surface and the pool correctly classifies this repo idle. There is
 nothing for an executor to pick up until an owner lane is discharged; id:76fd is the
 cheapest one (pure tag hygiene, fleet migration already owner-approved, blocked only

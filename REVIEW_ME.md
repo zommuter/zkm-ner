@@ -18,7 +18,7 @@ their roadmap items (a1c2, 2b76, 2512, df05) are closed and verified green.
   code half (freeze allowlist at ISO-4217 ∪ {BTC,ETH}) already shipped as the
   closed ROADMAP item id:4352 — only the `ner.md` documentation remains.
   (Review 2026-06-30; relay-doctor flagged "ROADMAP drained, 3 unpromoted TODO" —
-  5a0b/6f3a are already in ROADMAP's Gated section, this box covers b99e+f40c.)
+  4d6f70/6f3a are already in ROADMAP's Gated section, this box covers b99e+f40c.)
   **Update 2026-07-02 (review):** an apex DQ triage (commit e7eb3ce) lane-tagged
   both items `[ROUTINE]` without resolving this placement question — that tag
   would have made unpromoted-scan demand a handoff promoting un-executable
@@ -50,7 +50,7 @@ their roadmap items (a1c2, 2b76, 2512, df05) are closed and verified green.
   three untagged TODO items, so `unpromoted-scan.sh` reports 0 promote / 0 surface and the
   pool will correctly classify zkm-ner idle from here on. The queue is not drained by
   accident -- it is four items, all on owner lanes: id:b99e + id:f40c + id:a4bd need the
-  `/meeting` calls the two boxes above describe, and id:6f3a / id:5a0b are parked
+  `/meeting` calls the two boxes above describe, and id:6f3a / id:4d6f70 are parked
   `@owner-gated` behind gates that cannot currently fire. **id:76fd is different and needs
   no meeting**: it is pure hygiene (17 legacy `relay-ckpt-*` tags still sit in
   `refs/tags/`, so `git describe --tags` names a checkpoint instead of a release), the
@@ -116,7 +116,7 @@ their roadmap items (a1c2, 2b76, 2512, df05) are closed and verified green.
 - [ ] **All 14 NEW relay-doctor findings this review are one class: the `TODO.md` lines
   the 2026-10-23 handoff lengthened, four of them now far over the 500-char grammar
   budget, and nothing in this repo enforces that budget.** Head length measured today:
-  id:76fd 2320, id:5a0b 1173, id:6f3a 1088, id:b99e 578 (id:f40c is 349, under budget,
+  id:76fd 2320, id:4d6f70 1173, id:6f3a 1088, id:b99e 578 (id:f40c is 349, under budget,
   and contributes only the shape-new / title-long pair; id:a4bd at 893 is a PERSISTING
   finding, not new). The handoff appended its park/lane reasoning inline, which is why
   they grew; the reasoning itself is
@@ -173,7 +173,7 @@ their roadmap items (a1c2, 2b76, 2512, df05) are closed and verified green.
   documents the flag; `tests/test_verifier.py` is in the 321-green suite. **The repo's own
   `ARCHITECTURE.md` section 7 had it right all along** -- "the verifier shipped as code but
   is not in any default path" -- so this is derived-ledger-vs-code drift, not a code defect.
-  **What does NOT change:** the id:5a0b park stands. The N9e gate needs >=5
+  **What does NOT change:** the id:4d6f70 park stands. The N9e gate needs >=5
   verifier-override cases and a DORMANT verifier produces none, so the conclusion was right
   for the wrong reason. **Why it is worth your minute:** a dated 2026-05-12 status line said
   the verifier did not ship on the very day two commits shipped it, the error sat
