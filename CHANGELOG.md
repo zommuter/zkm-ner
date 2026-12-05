@@ -7,6 +7,10 @@
      (per-close tags are unrecoverable). Design: dotclaude-skills
      docs/meeting-notes/2026-07-17-1541-semver-trigger-and-fleet-changelog.md (D2/D4). -->
 
+## v0.20.2 -- 2026-12-05
+
+- handoff zkm-ner C1-C4: 3 [ROUTINE] items promoted with red specs (both token re-mints lane-settled + tokens minted, plus a found plugin.yaml-vs-pyproject drift whose guard could read green), core-zkm empty-mapping cache defect traced and routed:f3c82c, contract pointer v26 -> v29 (id:ed5282,540b93,01427c,aeb97f)
+
 ## v0.20.1 -- 2026-10-24
 
 - review zkm-ner: id:bc31 VERIFIED GREEN by genuine implementation (archived item text byte-identical to as-authored, done-check 2/2 verbatim, suite 323 passed/0 skipped, lockfile valid per uv lock --check), so the all-day integrate loop is broken and the audit watermark finally advances; one gaming-scan ADDED_SKIP surfaced and judged benign (conditional non-git-tree guard, 0 skips observed); BDD tier recorded SKIPPED (no runner pinned, 7 @manual scenarios, correcting the prior count of 10); queue-state section corrected to ZERO dispatchable, id:458d updated with the landed outcome; 14 "new" relay-doctor findings are box id:0cdc's class, not re-boxed; verified_green=[bc31] gaming_flags=["bc31: ADDED_SKIP tests/test_lockfile_tracked_bc31.py:46 -- benign, not reopened"] reopened=[] (id:bc31)
