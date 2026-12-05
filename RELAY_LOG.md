@@ -360,3 +360,7 @@ red). SKIPPED-TIER: bdd -- `features/zkm-ner-cli.feature` declares `@manual` sce
 this repo pins no BDD runner, so they stay an owner checklist. bump_level `patch`: nothing
 this review merges is user-observable and v0.23.0 already minted the window's minor.
 [id:ed5282,540b93,01427c,ec156a,0cdc]
+
+## 2026-12-06 00:26 -- reviewer (claude-opus-5, fable-standin, relay-loop)
+
+review zkm-ner: id:ed5282 + id:540b93 verified green (no test file touched, 9/9 remint specs, re-mints a strict subset of the ratified rules); id:01427c REOPENED because the integrate that closed it minted v0.23.0 while both plugin.yaml copies stayed at 0.22.0 and nothing re-syncs them at bump time, rescoped with a release_hook-shaped sync script plus owner item id:ec156a; 2 ADDED_SKIP judged benign [id:ed5282,540b93,01427c,ec156a,0cdc]
