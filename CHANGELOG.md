@@ -7,6 +7,10 @@
      (per-close tags are unrecoverable). Design: dotclaude-skills
      docs/meeting-notes/2026-07-17-1541-semver-trigger-and-fleet-changelog.md (D2/D4). -->
 
+## v0.21.0 -- 2026-12-05
+
+- ed5282: re-minted zkm-ner token 5a0b to 4d6f70 across TODO/ROADMAP/REVIEW_ME; 4 remint_4d6f70 tests pass (id:ed5282)
+
 ## v0.20.2 -- 2026-12-05
 
 - handoff zkm-ner C1-C4: 3 [ROUTINE] items promoted with red specs (both token re-mints lane-settled + tokens minted, plus a found plugin.yaml-vs-pyproject drift whose guard could read green), core-zkm empty-mapping cache defect traced and routed:f3c82c, contract pointer v26 -> v29 (id:ed5282,540b93,01427c,aeb97f)
