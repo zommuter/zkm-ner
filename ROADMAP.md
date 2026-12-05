@@ -99,6 +99,17 @@ test pinning that string) in the same commit.
 
 ## Gated — do NOT execute (listed for visibility only)
 
+- **Empty-mapping frontmatter breaks the extraction cache** (TODO id:aeb97f) --
+  PARKED `@owner-gated` on the TODO line by handoff C2 2026-12-05. This is the suite's
+  one red that is NOT a spec: `tests/test_convert.py::
+  test_convert_body_sha256_stable_after_frontmatter_amendment` fails because core zkm's
+  `_rewrite_frontmatter` duplicates the frontmatter block when the existing block is a
+  literal `{}`, so the old block lands in the BODY and the cache key moves. Routed to
+  core zkm as routed:f3c82c with the repro and a suggested predicate fix (test whether the
+  PARSED frontmatter is a mapping, not whether `post.metadata` is truthy). Do NOT "fix" it
+  here by giving `conftest.make_md` non-empty metadata: that greens the test while the
+  defect ships. Un-park once routed:f3c82c lands.
+
 - **Temporal NER L2+L3 design note** (TODO id:6f3a) — PARKED `@owner-gated` on the
   TODO line by handoff C2 2026-10-23 (id:a760). Two independent blocks: the gate is
   empirical (L1 must ship AND its open-set noise level must be measured), and the
@@ -136,6 +147,14 @@ six owner-lane items below are unchanged and still waiting on the owner.
 The `uv sync`-in-a-worktree impossibility is now documented in CLAUDE.md with the
 interpreter to use instead; an executor that tries `uv run pytest` in a worktree will
 fail on the editable `zkm` dep and should NOT read that as a red spec.
+
+**Expected suite state after this handoff: 12 failed, 322 passed** (measured
+2026-12-05 with the main checkout's interpreter). Eleven of the twelve are this
+handoff's RED specs for id:ed5282 / id:540b93 / id:01427c. The twelfth,
+`tests/test_convert.py::test_convert_body_sha256_stable_after_frontmatter_amendment`,
+is NOT this handoff's and NOT the executor's: it is the core-zkm defect parked as
+id:aeb97f and routed as routed:f3c82c. An executor must leave it alone; closing an item
+here does not require it to go green.
 
 ### Previous state (relay review 2026-10-24, 16:06), kept for provenance
 
