@@ -184,3 +184,26 @@
   tests/test_ledger_id_remint.py -q -k remint_4d6f70` -- 4 passed. In the main checkout
   `uv run pytest tests/test_ledger_id_remint.py -q` is the equivalent.
   Measured RED by this handoff before promotion.
+
+- [x] [ROUTINE] **Re-mint this repo's colliding token `76fd` to `782f66`** <!-- id:540b93 -->
+  (inbound routed:cbc3; same ratified rules). dotclaude-skills keeps `76fd` for a distinct CLOSED
+  item in its `TODO.archive.md` / `ROADMAP.archive.md`; the rule awards the token
+  regardless of closure. zkm-ner's `76fd` (the legacy-checkpoint-tag migration) renames.
+  `782f66` was minted and collision-checked exactly as `4d6f70` above -- do NOT mint
+  another.
+  **LEDGER edit only: the renamed item stays `[INPUT - access]`. Do NOT run
+  `ckpt-migrate.sh`, do NOT delete any tag, do NOT push -- the work that item describes is
+  the owner's and is untouched by this one.**
+  **Acceptance** (checks in `tests/test_ledger_id_remint.py`):
+  (1) `TODO.md` carries the tag-migration item with `<!-- id:782f66 -->` and still leads
+  with `[INPUT - access]`;
+  (2) `ROADMAP.md` carries its twin with `<!-- id:782f66 -->`, lane unchanged (the
+  single-id-two-views pair stays consistent, so `orphan-scan.sh --cross-ledger` keeps
+  matching);
+  (3) both carry the provenance string `formerly-76fd`;
+  (4) the identifier forms `id:76fd` and `<!-- id:76fd -->` occur NOWHERE in the same five
+  item-ledger files, with the same `formerly-` allowance and the same append-only
+  exclusion as id:ed5282 clause 4.
+  **Done-check**: `~/src/zkm/plugins/zkm-ner/.venv/bin/python -m pytest
+  tests/test_ledger_id_remint.py -q -k remint_782f66` -- 5 passed. Measured RED by this
+  handoff before promotion.
