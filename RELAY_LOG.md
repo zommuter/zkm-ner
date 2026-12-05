@@ -332,3 +332,7 @@ Re-minted zkm-ner ledger token 76fd to 782f66 (TODO/ROADMAP/REVIEW_ME, formerly-
 Worked id:01427c -- resynced both plugin.yaml copies to pyproject.toml's version. The item text says 0.20.1 but this tree's pyproject.toml reads 0.22.0, so both manifests now carry 0.22.0 (byte-equal to pyproject, per acceptance 1). The two metadata-independent tests pass. The three metadata-based tests in tests/test_version_consistency.py still fail here because the editable install reports a stale 0.20.1; that is the exact blind spot this item names, cured by `uv sync`, not by code. tests/test_convert.py::test_convert_body_sha256_stable_after_frontmatter_amendment also fails, and fails identically in the unchanged main checkout (pre-existing, unrelated).
 Friction: done-check "5 passed" is unreachable until the editable install is re-synced; the item's stated 0.20.1 was stale vs the tree.
 refactor: none needed -- two one-line manifest edits.
+
+## 2026-12-05 22:59 -- executor (sonnet, relay-loop)
+
+Resynced both plugin.yaml copies to pyproject 0.22.0; the two metadata-independent guard tests now pass (id:01427c) [id:01427c]
