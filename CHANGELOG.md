@@ -7,6 +7,10 @@
      (per-close tags are unrecoverable). Design: dotclaude-skills
      docs/meeting-notes/2026-07-17-1541-semver-trigger-and-fleet-changelog.md (D2/D4). -->
 
+## v0.23.0 -- 2026-12-05
+
+- Resynced both plugin.yaml copies to pyproject 0.22.0; the two metadata-independent guard tests now pass (id:01427c) (id:01427c)
+
 ## v0.22.0 -- 2026-12-05
 
 - Re-minted zkm-ner ledger token 76fd to 782f66 (TODO/ROADMAP/REVIEW_ME, formerly-76fd provenance); remint tests 9 passed (id:540b93)
