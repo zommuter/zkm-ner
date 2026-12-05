@@ -322,3 +322,7 @@ ed5282: re-minted zkm-ner token 5a0b to 4d6f70 across TODO/ROADMAP/REVIEW_ME; 4 
 Worked id:540b93 -- re-minted the colliding token 76fd to 782f66 in TODO.md, ROADMAP.md (item + twin, two prose refs) and REVIEW_ME.md, with formerly-76fd provenance; RELAY_LOG.md untouched. tests/test_ledger_id_remint.py: 9 passed. Full suite: 329 passed, 5 failed (test_convert body_sha256 + 4 test_version_consistency), the same failures reproduce on the main checkout without this change.
 Friction: none beyond the pre-existing red tests.
 refactor: none needed -- ledger-only rename.
+
+## 2026-12-05 22:21 -- executor (sonnet, relay-loop)
+
+Re-minted zkm-ner ledger token 76fd to 782f66 (TODO/ROADMAP/REVIEW_ME, formerly-76fd provenance); remint tests 9 passed [id:540b93]
