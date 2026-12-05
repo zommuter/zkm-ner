@@ -7,6 +7,10 @@
      (per-close tags are unrecoverable). Design: dotclaude-skills
      docs/meeting-notes/2026-07-17-1541-semver-trigger-and-fleet-changelog.md (D2/D4). -->
 
+## v0.23.1 -- 2026-12-06
+
+- review zkm-ner: id:ed5282 + id:540b93 verified green (no test file touched, 9/9 remint specs, re-mints a strict subset of the ratified rules); id:01427c REOPENED because the integrate that closed it minted v0.23.0 while both plugin.yaml copies stayed at 0.22.0 and nothing re-syncs them at bump time, rescoped with a release_hook-shaped sync script plus owner item id:ec156a; 2 ADDED_SKIP judged benign (id:ed5282,540b93,01427c,ec156a,0cdc)
+
 ## v0.23.0 -- 2026-12-05
 
 - Resynced both plugin.yaml copies to pyproject 0.22.0; the two metadata-independent guard tests now pass (id:01427c) (id:01427c)
