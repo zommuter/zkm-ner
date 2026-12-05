@@ -153,3 +153,34 @@
   - **Acceptance**: `uv.lock` is absent from `.gitignore` and present in the index; the generated lockfile is committed in the same commit as the `.gitignore` edit.
   - **Done-check**: `PYTHONPATH=src .venv/bin/python -m pytest -q tests/test_lockfile_tracked_bc31.py` passes (2 tests), and the full suite stays green.
   - **Context**: `.gitignore` line 4, `uv.lock` (run `uv lock` to generate; ~380 kB), `tests/test_lockfile_tracked_bc31.py`. The paired fleet-side hardening (version-bump.sh should skip or force-add an ignored lockfile rather than dying mid-integrate) is routed to dotclaude-skills as routed:47b1 and is NOT part of this item.
+
+- [x] [ROUTINE] **Re-mint this repo's colliding token `5a0b` to `4d6f70`** <!-- id:ed5282 -->
+  (inbound routed:fa95; ratified dotclaude-skills rules 71a0f4 D27-D29). dotclaude-skills keeps
+  `5a0b` for a distinct open `[ROUTINE]` item plus `docs/ledger-notes/5a0b.md`; zkm-ner's
+  `5a0b` (the N9e closed-loop denylist entry) renames. The replacement token `4d6f70` was
+  minted by `meeting/append.sh new-ids` on 2026-12-05 at this repo's width (6 hex: no
+  `.ledger-id-width` opt-out) and checked unused in zkm-ner and dotclaude-skills -- do NOT
+  mint another.
+  **This is a LEDGER edit only. The renamed item stays `@owner-gated` and is NOT
+  executed; do not strip the marker and do not touch `src/`.**
+  **Acceptance** (every clause has a falsifiable check in
+  `tests/test_ledger_id_remint.py`, authored RED by this handoff):
+  (1) `TODO.md` carries the N9e item with `<!-- id:4d6f70 -->` and still leads with
+  `@owner-gated`;
+  (2) that item's text carries the provenance string `formerly-5a0b`;
+  (3) the identifier forms `id:5a0b` and `<!-- id:5a0b -->` occur NOWHERE in the five
+  item-ledger files `TODO.md`, `TODO.archive.md`, `ROADMAP.md`, `ROADMAP.archive.md`,
+  `REVIEW_ME.md` -- every cross-reference in them (ROADMAP's Gated section, the REVIEW_ME
+  boxes) is rewritten to `id:4d6f70`, and the old token may survive ONLY as
+  `formerly-5a0b` / `formerly 5a0b`;
+  (4) `RELAY_LOG.md`, `CHANGELOG.md`, archived commit messages and git history are NOT
+  rewritten (append-only by the same ratified rules) -- the scan in clause 3 excludes them
+  by that rule, not by convenience.
+  Scope note (id:856b): clause 3's exemption is keyed to the lines of the ID BLOCK owning
+  `<!-- id:ed5282 -->` and `<!-- id:540b93 -->`, not to a file path, so it keeps holding
+  after `archive-closed.sh` moves this item into `TODO.archive.md`.
+  **Done-check** (from the worktree root; `uv sync` cannot work in a worktree, see
+  CLAUDE.md): `~/src/zkm/plugins/zkm-ner/.venv/bin/python -m pytest
+  tests/test_ledger_id_remint.py -q -k remint_4d6f70` -- 4 passed. In the main checkout
+  `uv run pytest tests/test_ledger_id_remint.py -q` is the equivalent.
+  Measured RED by this handoff before promotion.
