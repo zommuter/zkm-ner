@@ -46,12 +46,12 @@ their roadmap items (a1c2, 2b76, 2512, df05) are closed and verified green.
   (Qualified — reverse-handoff — by relay review 2026-07-12.)
 
 - [ ] **This repo now has ZERO pool-dispatchable work, and ONE of its four open items is
-  cheap for you to discharge today: id:76fd.** Handoff C2 (2026-10-23) settled the last
+  cheap for you to discharge today: id:782f66.** Handoff C2 (2026-10-23) settled the last
   three untagged TODO items, so `unpromoted-scan.sh` reports 0 promote / 0 surface and the
   pool will correctly classify zkm-ner idle from here on. The queue is not drained by
   accident -- it is four items, all on owner lanes: id:b99e + id:f40c + id:a4bd need the
   `/meeting` calls the two boxes above describe, and id:6f3a / id:4d6f70 are parked
-  `@owner-gated` behind gates that cannot currently fire. **id:76fd is different and needs
+  `@owner-gated` behind gates that cannot currently fire. **id:782f66 is different and needs
   no meeting**: it is pure hygiene (17 legacy `relay-ckpt-*` tags still sit in
   `refs/tags/`, so `git describe --tags` names a checkpoint instead of a release), the
   fleet migration is already owner-approved (2026-10-01), and the only reason relay cannot
@@ -116,7 +116,7 @@ their roadmap items (a1c2, 2b76, 2512, df05) are closed and verified green.
 - [ ] **All 14 NEW relay-doctor findings this review are one class: the `TODO.md` lines
   the 2026-10-23 handoff lengthened, four of them now far over the 500-char grammar
   budget, and nothing in this repo enforces that budget.** Head length measured today:
-  id:76fd 2320, id:4d6f70 1173, id:6f3a 1088, id:b99e 578 (id:f40c is 349, under budget,
+  id:782f66 2320, id:4d6f70 1173, id:6f3a 1088, id:b99e 578 (id:f40c is 349, under budget,
   and contributes only the shape-new / title-long pair; id:a4bd at 893 is a PERSISTING
   finding, not new). The handoff appended its park/lane reasoning inline, which is why
   they grew; the reasoning itself is
