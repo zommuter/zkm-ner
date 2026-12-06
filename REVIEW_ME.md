@@ -111,7 +111,7 @@ their roadmap items (a1c2, 2b76, 2512, df05) are closed and verified green.
   dotclaude-skills.
   <!-- id:458d -->
 
-- [ ] **74 persisting relay-doctor findings present (not re-boxed); revisit when convenient** -- updated 2026-12-06; ids: id:a760, id:ddb9, id:6f3a, id:2d17, id:b99e, id:4352, id:f40c, id:a4bd, id:053871, id:93d453, id:9ff5, id:129a, id:ffdd44, id:ba95, id:d4b2, id:4484, id:6e8093, id:cfe7e1, id:678e, id:2c88, id:04d6; 51 without an id; see them in full: `~/.claude/skills/relay/scripts/relay-doctor.sh "$(pwd)"` (review.md 4b, owner-ratified 2026-10-08, decision 33) <!-- relay-doctor-persisting -->
+- [ ] **101 persisting relay-doctor findings present (not re-boxed); revisit when convenient** -- updated 2026-12-06; ids: id:a760, id:0b30, id:d4b2, id:ddb9, id:6f3a, id:2d17, id:4d6f70, id:b99e, id:4352, id:f40c, id:a4bd, id:8206, id:540b93, id:782f66, id:ed5282, id:01427c, id:ec156a, id:aeb97f, id:053871, id:93d453, id:9ff5, id:129a, id:ffdd44, id:ba95, id:4484, id:6e8093, id:cfe7e1, id:1c4d, id:678e, id:eaf1, id:0c5925, id:0a0b, id:f032, id:0d2b26, id:41a8, id:2c88, id:04d6; 53 without an id; see them in full: `~/.claude/skills/relay/scripts/relay-doctor.sh "$(pwd)"` (review.md 4b, owner-ratified 2026-10-08, decision 33) <!-- relay-doctor-persisting -->
 
 - [ ] **All 14 NEW relay-doctor findings this review are one class: the `TODO.md` lines
   the 2026-10-23 handoff lengthened, four of them now far over the 500-char grammar
