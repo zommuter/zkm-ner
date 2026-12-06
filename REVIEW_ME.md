@@ -111,7 +111,7 @@ their roadmap items (a1c2, 2b76, 2512, df05) are closed and verified green.
   dotclaude-skills.
   <!-- id:458d -->
 
-- [ ] **74 persisting relay-doctor findings present (not re-boxed); revisit when convenient** -- updated 2026-12-06; ids: id:a760, id:ddb9, id:6f3a, id:2d17, id:b99e, id:4352, id:f40c, id:a4bd, id:053871, id:93d453, id:9ff5, id:129a, id:ffdd44, id:ba95, id:d4b2, id:4484, id:6e8093, id:cfe7e1, id:678e, id:2c88, id:04d6; 51 without an id; see them in full: `~/.claude/skills/relay/scripts/relay-doctor.sh "$(pwd)"` (review.md 4b, owner-ratified 2026-10-08, decision 33) <!-- relay-doctor-persisting -->
+- [ ] **101 persisting relay-doctor findings present (not re-boxed); revisit when convenient** -- updated 2026-12-06; ids: id:a760, id:0b30, id:d4b2, id:ddb9, id:6f3a, id:2d17, id:4d6f70, id:b99e, id:4352, id:f40c, id:a4bd, id:8206, id:540b93, id:782f66, id:ed5282, id:01427c, id:ec156a, id:aeb97f, id:053871, id:93d453, id:9ff5, id:129a, id:ffdd44, id:ba95, id:4484, id:6e8093, id:cfe7e1, id:1c4d, id:678e, id:eaf1, id:0c5925, id:0a0b, id:f032, id:0d2b26, id:41a8, id:2c88, id:04d6; 53 without an id; see them in full: `~/.claude/skills/relay/scripts/relay-doctor.sh "$(pwd)"` (review.md 4b, owner-ratified 2026-10-08, decision 33) <!-- relay-doctor-persisting -->
 
 - [ ] **All 14 NEW relay-doctor findings this review are one class: the `TODO.md` lines
   the 2026-10-23 handoff lengthened, four of them now far over the 500-char grammar
@@ -223,3 +223,31 @@ their roadmap items (a1c2, 2b76, 2512, df05) are closed and verified green.
   smaller note for the record: id:01427c cites no ratified source outside this repo
   (review.md 2d.5); its basis is the handoff's own measurement, which I re-derived, so I let
   that pass rather than box it separately. (Relay review 2026-12-06.)
+
+- [ ] **The loop the box above predicted HAS fired a second time, so this repo now needs one
+  of your two actions every release until you pick a fix: either id:ec156a, or the fleet-level
+  change.** Measured at HEAD before I touched anything: `pyproject.toml` `0.24.0`, both
+  `plugin.yaml` copies `0.23.1`,
+  `~/src/zkm/plugins/zkm-ner/.venv/bin/python -m pytest tests/test_version_consistency.py -q`
+  2 passed / 4 failed. The executor did its half honestly -- `scripts/sync-plugin-version.py`
+  landed, written to the `release_hook` contract, with three new tests, and its `RELAY_LOG.md`
+  paragraph says in advance that "the manifests will drift again at the next bump until the
+  owner wires `release_hook`". Then the same run's integrate minted **v0.24.0** (commit
+  fc3d0e2) and did exactly that. **What I did, and the one judgment I want corrected or
+  confirmed**: I ran the item's own script (copies now `0.24.0`, both
+  `*_matches_pyproject_file` tests green, full suite 334 passed / 3 failed) and I **let the
+  close STAND** rather than reopening id:01427c a third time, because the executor-doable
+  scope is complete and verified and a reopen would re-dispatch a point-in-time resync that
+  the next bump re-breaks -- a dispatch loop, not work. Say so if you would rather see it
+  reopened and held open until id:ec156a lands. **Three ways to stop this, cheapest first.**
+  (1) **id:ec156a as written**: record `release_hook = "scripts/sync-plugin-version.py"` in
+  `[repos.zkm-ner]` and `uv sync` the main checkout. Two commands, takes the repo from 3 reds
+  to 1, and it is already specified with a machine-checkable acceptance. (2) **Fleet level**:
+  `version-bump.sh` could look for a conventional in-repo sync script instead of requiring
+  every repo to be registered in `relay.toml` by hand -- a dotclaude-skills item, not a
+  zkm-ner one, and worth considering only if other plugin repos carry the same
+  manifest-copy shape. (3) **Design change in this repo**: drop the `version:` field from
+  both `plugin.yaml` copies and have zkm's plugin discovery read the package metadata, which
+  deletes the drift surface rather than policing it. That one is a core-zkm contract
+  question, so it is a `/meeting` candidate and I did NOT mint an item for it.
+  (Relay review 2026-12-06 08:43.)
