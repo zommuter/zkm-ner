@@ -370,3 +370,7 @@ review zkm-ner: id:ed5282 + id:540b93 verified green (no test file touched, 9/9 
 Worked id:01427c -- resynced both plugin.yaml copies to pyproject 0.23.1; added scripts/sync-plugin-version.py (release_hook-compatible: reads pyproject, prints changed repo-relative paths, idempotent, never edits pyproject) and tests/test_sync_plugin_version.py. Both *_matches_pyproject_file tests and 3 new tests green. Still red: the two *_matches_package_metadata tests (metadata reason, owner id:ec156a) and test_convert_body_sha256_stable_after_frontmatter_amendment (2 != 1; the venv imports the MAIN checkout's zkm_ner, so my worktree edits do not reach it; not investigated further, looks pre-existing).
 Friction: the manifests will drift again at the next bump until the owner wires release_hook (id:ec156a). The venv imports main's src, so worktree test runs of package code are not hermetic.
 refactor: none needed -- new standalone script and test only.
+
+## 2026-12-06 01:43 -- executor (sonnet, relay-loop)
+
+id:01427c: plugin.yaml copies resynced to 0.23.1, added scripts/sync-plugin-version.py release_hook + tests [id:01427c]
