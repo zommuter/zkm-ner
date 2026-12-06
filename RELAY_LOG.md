@@ -364,3 +364,9 @@ this review merges is user-observable and v0.23.0 already minted the window's mi
 ## 2026-12-06 00:26 -- reviewer (claude-opus-5, fable-standin, relay-loop)
 
 review zkm-ner: id:ed5282 + id:540b93 verified green (no test file touched, 9/9 remint specs, re-mints a strict subset of the ratified rules); id:01427c REOPENED because the integrate that closed it minted v0.23.0 while both plugin.yaml copies stayed at 0.22.0 and nothing re-syncs them at bump time, rescoped with a release_hook-shaped sync script plus owner item id:ec156a; 2 ADDED_SKIP judged benign [id:ed5282,540b93,01427c,ec156a,0cdc]
+
+## 2026-12-06 -- executor (sonnet)
+
+Worked id:01427c -- resynced both plugin.yaml copies to pyproject 0.23.1; added scripts/sync-plugin-version.py (release_hook-compatible: reads pyproject, prints changed repo-relative paths, idempotent, never edits pyproject) and tests/test_sync_plugin_version.py. Both *_matches_pyproject_file tests and 3 new tests green. Still red: the two *_matches_package_metadata tests (metadata reason, owner id:ec156a) and test_convert_body_sha256_stable_after_frontmatter_amendment (2 != 1; the venv imports the MAIN checkout's zkm_ner, so my worktree edits do not reach it; not investigated further, looks pre-existing).
+Friction: the manifests will drift again at the next bump until the owner wires release_hook (id:ec156a). The venv imports main's src, so worktree test runs of package code are not hermetic.
+refactor: none needed -- new standalone script and test only.
