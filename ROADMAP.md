@@ -46,6 +46,8 @@ test pinning that string) in the same commit.
   **Acceptance (6)**: a new test asserts the script repairs a drifted copy and is a no-op on an already-synced tree; after running it the two `tomllib` assertions of (2) are GREEN.
   **OUT of scope, and not a reason to hold this item open**: the two `*_matches_package_metadata` assertions (roadmap:df05). They read `importlib.metadata.version("zkm-ner")`, which reports the MAIN checkout's last `uv sync` (0.20.1 today) and cannot be refreshed from a worktree, see CLAUDE.md. That half plus the `release_hook` wiring is owner work, tracked as id:ec156a.
   **Done-check (supersedes the one above)**: `~/src/zkm/plugins/zkm-ner/.venv/bin/python -m pytest tests/test_version_consistency.py tests/test_sync_plugin_version.py -q` with both `*_matches_pyproject_file` tests and every new test GREEN (the two `*_matches_package_metadata` tests may stay red for the metadata reason above), and `python3 scripts/sync-plugin-version.py 0.0.0 patch` run twice prints paths the first time and nothing the second.
+  **VERIFIED GREEN by relay review 2026-12-06 08:43, and the close STANDS -- read the residual-drift note below before reopening it a third time.** Every clause re-derived here, not taken from a commit message. (2): `tests/test_version_consistency.py` was NOT touched in the window (`git diff --stat d89781b..HEAD -- tests/` is the new file alone), and `_pyproject_version()` uses `tomllib` only -- no `importlib.metadata` in the two `*_matches_pyproject_file` assertions. (3): executor commit cad2aef does not touch `pyproject.toml`. (4): `src/zkm_ner/version.py` is absent from the whole window diff, so `model_version()` and the extraction-cache key are untouched. (5)+(6): `scripts/sync-plugin-version.py` matches the `release_hook` contract exactly and is not a superset of it (two args accepted and ignored, version read from `pyproject.toml`, only the two yaml copies written, changed repo-relative paths printed one per line, `pyproject.toml` never edited; the one addition is a `ZKM_NER_ROOT` root override that acceptance 6's hermetic test requires). Run twice by the reviewer on the real tree: first run printed `plugin.yaml` and `src/zkm_ner/plugin.yaml`, second printed nothing, both exit 0. Suite at this commit: `tests/test_version_consistency.py tests/test_sync_plugin_version.py -q` is **6 passed / 2 failed**, the two failures being the out-of-scope `*_matches_package_metadata` pair; full suite 334 passed / 3 failed. `ruff check --line-length 100 --target-version py311` clean on both new files.
+  **RESIDUAL DRIFT, and why this is NOT executor work (relay review 2026-12-06 08:43).** Acceptance (1) was RED again when this review opened: the integrate that closed the item minted **v0.24.0** (commit fc3d0e2) while both `plugin.yaml` copies stayed at `0.23.1`, exactly the re-break the reopen note predicted, because `[repos.zkm-ner]` in `~/.config/relay/relay.toml` still declares no `release_hook` (checked at review time). This review repaired it by running the item's OWN landed script, so the copies now read `0.24.0`. The repair is point-in-time BY CONSTRUCTION and the next bump re-breaks it; no change inside this repo can prevent that, because `version-bump.sh` runs after the suite and the only hook that could re-sync lives in fleet config. The item is therefore closed on its executor-doable scope and the durability is id:ec156a's acceptance (`5 passed / 0 failed` in the MAIN checkout). A reviewer finding those two `*_matches_pyproject_file` tests red should re-run the script, not reopen this item, until id:ec156a lands. See the REVIEW_ME box of this review for the fleet-level alternative the owner may prefer.
 
 - [ ] [INPUT - access] **Wire the plugin-version sync into the release bump, and refresh the main checkout's editable install** <!-- id:ec156a -->
   Two owner-only actions behind the remaining `tests/test_version_consistency.py` reds; neither is reachable from a relay worktree. **Why the access lane and not the pool lane:** (1) writes `~/.config/relay/relay.toml`, which is fleet config outside this repo, and (2) needs `uv sync` in the MAIN checkout, which a worktree cannot do (`../..` is the worktree pool directory, and the spaCy model wheels need network; see CLAUDE.md).
@@ -91,32 +93,32 @@ test pinning that string) in the same commit.
   retagged them off the pool lane onto the meeting lane the same day (the triage tag was
   a mis-tag -- un-executable here as written).
 
-## Executable queue state (relay review 2026-12-06)
+## Executable queue state (relay review 2026-12-06 08:43)
 
-ONE open `[ROUTINE]` item: id:01427c, REOPENED by this review. The two inbound token
-re-mints (id:ed5282, id:540b93) are VERIFIED GREEN and stay archived:
+**ZERO open `[ROUTINE]` items, zero `[HARD]`, zero `[MECHANICAL]`: nothing in this repo is
+pool-dispatchable.** id:01427c, the one item the previous review left open, is VERIFIED
+GREEN and closed on its executable scope (see its VERIFIED and RESIDUAL DRIFT notes). The
+two inbound token re-mints (id:ed5282, id:540b93) stay archived and verified green:
 `tests/test_ledger_id_remint.py` is 9/9, neither executor touched a test file, both old
 tokens survive in the item ledgers only as `formerly-5a0b` / `formerly-76fd`, and
 `RELAY_LOG.md` still carries them untouched as the ratified rules require.
 
-id:01427c is open again because its OWN done-check is RED at HEAD. The integrate that
-closed it minted v0.23.0 while both `plugin.yaml` copies stayed at 0.22.0, and nothing
-re-syncs them at bump time: `version-bump.sh` edits `pyproject.toml` plus the lockfile
-only, and `[repos.zkm-ner]` declares no `release_hook`. The item now carries that durable
-half (acceptance 5 and 6); the owner-only remainder is id:ec156a `[INPUT - access]`.
+Everything that remains is owner-lane: five items (id:b99e, id:f40c, id:a4bd on the
+meeting lane; id:782f66 and id:ec156a on the access lane), plus id:6f3a, id:4d6f70 and
+id:aeb97f parked `@owner-gated` on the TODO side. id:ec156a is the one that unblocks a
+measurable suite improvement here: it takes the repo from 3 reds to 1 and makes
+id:01427c's acceptance (1) survive a release bump instead of being re-repaired every
+review.
 
-Zero `[HARD]`, zero `[MECHANICAL]`. Five owner-lane items (id:b99e, id:f40c, id:a4bd on
-the meeting lane; id:782f66 and id:ec156a on the access lane), plus id:6f3a, id:4d6f70 and
-id:aeb97f parked `@owner-gated` on the TODO side.
-
-**Measured suite state at HEAD, 2026-12-06** (`~/src/zkm/plugins/zkm-ner/.venv/bin/python
--m pytest -q` from the worktree root): **5 failed, 329 passed.** Four of the five are
-`tests/test_version_consistency.py`. The two `*_matches_pyproject_file` assertions are
-id:01427c's genuine red (0.22.0 against 0.23.0). The two `*_matches_package_metadata`
+**Measured suite state at HEAD, 2026-12-06 08:43** (`~/src/zkm/plugins/zkm-ner/.venv/bin/python
+-m pytest -q` from the worktree root): **3 failed, 334 passed** -- down from 5 failed
+because this review re-ran `scripts/sync-plugin-version.py` after the v0.24.0 bump. Two of
+the three are `tests/test_version_consistency.py`. The two `*_matches_pyproject_file`
+assertions now PASS (0.24.0 everywhere). The two `*_matches_package_metadata`
 assertions are red only because the MAIN checkout's editable install still reports 0.20.1:
 that is the `importlib.metadata` blind spot `roadmap:df05` was closed on, it is cured by
 `uv sync` in the main checkout (part of id:ec156a) and NOT by any change here, so an
-executor must not chase it. The fifth,
+executor must not chase it. The third,
 `tests/test_convert.py::test_convert_body_sha256_stable_after_frontmatter_amendment`, is
 the core-zkm empty-mapping defect parked as id:aeb97f and routed as routed:f3c82c -- leave
 it alone; closing an item here does not require it to go green.
