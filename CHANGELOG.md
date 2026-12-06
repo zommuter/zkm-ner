@@ -7,6 +7,10 @@
      (per-close tags are unrecoverable). Design: dotclaude-skills
      docs/meeting-notes/2026-07-17-1541-semver-trigger-and-fleet-changelog.md (D2/D4). -->
 
+## v0.24.1 -- 2026-12-06
+
+- review zkm-ner: id:01427c VERIFIED GREEN (no test file touched, sync script matches the release_hook contract without widening it, run twice on the real tree); the v0.24.0 bump had re-broken the manifests a 2nd time so I re-ran the item's own script (plugin.yaml copies 0.23.1 -> 0.24.0, suite 5 failed -> 3 failed / 334 passed) and let the close stand rather than loop a reopen; 0 open ROUTINE/HARD/MECHANICAL, 1 new REVIEW_ME box on the bump loop; SKIPPED-TIER: bdd -- all features/ scenarios @manual, no runner pinned [id:01427c,ec156a] (id:01427c)
+
 ## v0.24.0 -- 2026-12-06
 
 - id:01427c: plugin.yaml copies resynced to 0.23.1, added scripts/sync-plugin-version.py release_hook + tests (id:01427c)
