@@ -378,3 +378,7 @@ id:01427c: plugin.yaml copies resynced to 0.23.1, added scripts/sync-plugin-vers
 ## 2026-12-06 08:54 -- reviewer (claude-opus-5, fable-standin, relay-loop)
 
 review zkm-ner: id:01427c VERIFIED GREEN (no test file touched, sync script matches the release_hook contract without widening it, run twice on the real tree); the v0.24.0 bump had re-broken the manifests a 2nd time so I re-ran the item's own script (plugin.yaml copies 0.23.1 -> 0.24.0, suite 5 failed -> 3 failed / 334 passed) and let the close stand rather than loop a reopen; 0 open ROUTINE/HARD/MECHANICAL, 1 new REVIEW_ME box on the bump loop; SKIPPED-TIER: bdd -- all features/ scenarios @manual, no runner pinned [id:01427c,ec156a] [id:01427c]
+
+## 2026-12-09 22:22 -- integrate (claude-opus-5-5)
+
+strip the gate glyph (owner 2026-12-09)
